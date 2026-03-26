@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pillar4 Partnership Offerings & Rates</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f7f6f2;
+  --color-background-tertiary: #f1efe8;
+  --color-background-success: #e1f5ee;
+  --color-text-primary: #1a1a18;
+  --color-text-secondary: #5f5e5a;
+  --color-text-tertiary: #888780;
+  --color-text-success: #085041;
+  --color-text-info: #185fa5;
+  --color-border-tertiary: rgba(0,0,0,0.10);
+  --color-border-secondary: rgba(0,0,0,0.18);
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background-primary: #1e1e1c;
+    --color-background-secondary: #2a2a27;
+    --color-background-tertiary: #242422;
+    --color-background-success: #04342c;
+    --color-text-primary: #e8e6de;
+    --color-text-secondary: #9c9a92;
+    --color-text-tertiary: #6a6862;
+    --color-text-success: #9fe1cb;
+    --color-text-info: #85b7eb;
+    --color-border-tertiary: rgba(255,255,255,0.10);
+    --color-border-secondary: rgba(255,255,255,0.18);
+  }
+}
+body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: var(--color-background-tertiary); color: var(--color-text-primary); padding: 32px 24px; min-height: 100vh; }
+.page-header { margin-bottom: 24px; }
+.page-header h1 { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+.page-header p { font-size: 13px; color: var(--color-text-secondary); }
+.tab-bar { display: flex; border-bottom: 1px solid var(--color-border-secondary); margin-bottom: 28px; }
+.tab-btn { font-family: inherit; font-size: 13px; font-weight: 500; padding: 10px 20px; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--color-text-secondary); cursor: pointer; margin-bottom: -1px; transition: color .15s; }
+.tab-btn:hover { color: var(--color-text-primary); }
+.tab-btn.active { color: var(--color-text-primary); border-bottom-color: var(--color-text-primary); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.section-label { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+.site-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 99px; border: 0.5px solid var(--color-border-secondary); cursor: pointer; user-select: none; background: var(--color-background-primary); color: var(--color-text-secondary); transition: all .15s; }
+.chip:hover { color: var(--color-text-primary); }
+.chip.active { background: var(--color-text-primary); color: var(--color-background-primary); border-color: var(--color-text-primary); }
+.chip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+button { font-family: inherit; font-size: 12px; padding: 7px 14px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: transparent; color: var(--color-text-primary); cursor: pointer; white-space: nowrap; transition: background .15s; }
+button:hover { background: var(--color-background-secondary); }
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; }
+.rc-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rc-table th { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .05em; padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--color-border-secondary); background: var(--color-background-secondary); }
+.rc-table th.right { text-align: right; }
+.rc-table td { padding: 10px 12px; border-bottom: 0.5px solid var(--color-border-tertiary); vertical-align: middle; color: var(--color-text-primary); }
+.rc-table tr:last-child td { border-bottom: none; }
+.rc-table tr:hover td { background: var(--color-background-secondary); }
+.rc-table tr.hidden-row { display: none; }
+.del-name { font-weight: 500; font-size: 13px; }
+.del-desc { font-size: 11px; color: var(--color-text-secondary); margin-top: 3px; line-height: 1.5; }
+.sub-note { font-size: 10px; color: var(--color-text-tertiary); margin-top: 2px; }
+.price-cell { text-align: right; font-weight: 500; white-space: nowrap; font-size: 13px; }
+.divider-col { border-left: 0.5px solid var(--color-border-tertiary); }
+.cadence-pill { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
+.pill-once    { background: #E1F5EE; color: #085041; }
+.pill-monthly { background: #EEEDFE; color: #3C3489; }
+@media (prefers-color-scheme: dark) {
+  .pill-once    { background: #04342C; color: #9FE1CB; }
+  .pill-monthly { background: #26215C; color: #CECBF6; }
+}
+.check-col { width: 36px; text-align: center; }
+.check-col input[type=checkbox] { width: 15px; height: 15px; cursor: pointer; accent-color: var(--color-text-info); }
+.qty-input { width: 50px; text-align: center; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: var(--color-background-primary); color: var(--color-text-primary); font-size: 13px; padding: 4px 6px; font-family: inherit; }
+.qty-input:disabled { opacity: 0.3; cursor: not-allowed; }
+.no-rows { text-align: center; padding: 28px; font-size: 13px; color: var(--color-text-secondary); display: none; }
+.summary-block { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px; margin-top: 16px; display: none; }
+.summary-grid { display: grid; grid-template-columns: 1fr 1px 1fr 1px auto; align-items: stretch; }
+.summary-col { padding: 0 18px; }
+.summary-col:first-child { padding-left: 4px; }
+.summary-divider { background: var(--color-border-secondary); margin: 0 2px; }
+.disc-label { font-size: 11px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+.disc-val { font-size: 17px; font-weight: 500; }
+.disc-sub { font-size: 11px; color: var(--color-text-secondary); margin-top: 3px; }
+.disc-badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 9px; border-radius: 99px; background: var(--color-background-success); color: var(--color-text-success); margin-bottom: 4px; }
+.total-line { color: var(--color-text-success); }
+.summary-actions { display: flex; align-items: center; padding-left: 18px; }
+.note { font-size: 11px; color: var(--color-text-secondary); margin-top: 10px; line-height: 1.5; }
+
+/* Bundle tab */
+.preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 32px; }
+.preset-card { border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-lg); overflow: hidden; display: flex; flex-direction: column; }
+.preset-header { padding: 18px 18px 14px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.preset-header.dark { border-bottom-color: rgba(255,255,255,0.08); }
+.preset-tier-label { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 6px; }
+.preset-name { font-size: 16px; font-weight: 500; margin-bottom: 5px; }
+.preset-tagline { font-size: 12px; line-height: 1.5; margin-bottom: 12px; }
+.preset-price { font-size: 20px; font-weight: 500; }
+.preset-price-sub { font-size: 11px; margin-top: 3px; }
+.preset-body { padding: 14px 18px; flex: 1; }
+.preset-item { font-size: 12px; padding: 6px 0; border-bottom: 0.5px solid var(--color-border-tertiary); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.preset-item:last-child { border-bottom: none; }
+.preset-item-name { color: var(--color-text-primary); font-weight: 500; font-size: 12px; }
+.preset-item-detail { color: var(--color-text-tertiary); font-size: 11px; white-space: nowrap; }
+.preset-footer { font-size: 11px; color: var(--color-text-tertiary); line-height: 1.5; margin-top: 14px; padding-top: 10px; border-top: 0.5px solid var(--color-border-tertiary); }
+.sublabel-pill { font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,0.15); color: #e8e6de; }
+
+.goal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+.goal-card { border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-lg); padding: 14px; cursor: pointer; user-select: none; transition: all .15s; }
+.goal-card:hover { border-color: var(--color-text-primary); }
+.goal-card.active { border-color: var(--color-text-primary); background: var(--color-background-secondary); }
+.goal-card.active .goal-check { opacity: 1; }
+.goal-check { width: 16px; height: 16px; border-radius: 50%; background: var(--color-text-primary); opacity: 0; transition: opacity .15s; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.goal-check::after { content:''; display:block; width:5px; height:3px; border-left:1.5px solid var(--color-background-primary); border-bottom:1.5px solid var(--color-background-primary); transform:rotate(-45deg) translate(1px,-1px); }
+.goal-name { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+.goal-desc { font-size: 11px; color: var(--color-text-secondary); line-height: 1.4; }
+.budget-row { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
+.budget-input-wrap { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--color-text-secondary); }
+.budget-input { width: 120px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: var(--color-background-primary); color: var(--color-text-primary); font-size: 13px; padding: 7px 10px; font-family: inherit; }
+.build-btn { font-size: 13px; padding: 8px 18px; background: var(--color-text-primary); color: var(--color-background-primary); border: 0.5px solid var(--color-text-primary); border-radius: var(--border-radius-md); cursor: pointer; font-family: inherit; }
+.build-btn:hover { opacity: 0.85; }
+.bundle-result { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; margin-top: 8px; display: none; }
+.bundle-result-header { padding: 14px 16px; background: var(--color-background-secondary); border-bottom: 0.5px solid var(--color-border-tertiary); display: flex; justify-content: space-between; align-items: flex-start; }
+.bundle-result-title { font-size: 14px; font-weight: 500; }
+.bundle-result-sub { font-size: 11px; color: var(--color-text-secondary); margin-top: 3px; }
+.bundle-price-big { font-size: 19px; font-weight: 500; color: var(--color-text-success); }
+.bundle-price-small { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; text-align: right; }
+.bundle-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.bundle-table td { padding: 9px 16px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.bundle-table tr:last-child td { border-bottom: none; }
+.bundle-table .amt { text-align: right; font-weight: 500; white-space: nowrap; }
+.sep { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 28px 0; }
+
+
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Pillar4 Partnerships: Offerings & Rates</h1>
+  <p>Rate card, bundle builder, media plan, and IO generator</p>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" id="tabbtn-rc" onclick="switchTab('rc',this)">Rate card</button>
+  <button class="tab-btn" id="tabbtn-bb" onclick="switchTab('bb',this)">Bundle builder</button>
+  <button class="tab-btn" id="tabbtn-mp" onclick="switchTab('mp',this)">Media plan</button>
+  <button class="tab-btn" id="tabbtn-io" onclick="switchTab('io',this)">IO generator</button>
+</div>
+
+<!-- ═══ TAB 1: RATE CARD ═══ -->
+<div id="tab-rc" class="tab-panel active">
+  <div class="section-label">Filter by property</div>
+  <div class="site-chips" id="chips"></div>
+  <div class="card">
+    <table class="rc-table">
+      <thead><tr>
+        <th class="check-col"></th>
+        <th style="min-width:130px;width:160px">Deliverable</th>
+        <th style="max-width:260px">Description</th>
+        <th class="right divider-col" style="min-width:90px" id="fee-header">Fee</th>
+        <th class="right" style="min-width:80px">Cadence</th>
+        <th class="right divider-col" style="min-width:56px">Qty</th>
+        <th class="right divider-col" style="min-width:88px">Subtotal</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="no-rows" id="no-rows">No deliverables available for this selection.</div>
+  </div>
+  <div class="summary-block" id="summary-block">
+    <div class="summary-grid">
+      <div class="summary-col"><div class="disc-label">Flat-fee</div><div class="disc-val" id="once-out">—</div><div class="disc-sub" id="once-sub"></div></div>
+      <div class="summary-divider"></div>
+      <div class="summary-col"><div class="disc-label">Monthly recurring</div><div class="disc-val" id="monthly-out">—</div><div class="disc-sub" id="monthly-sub"></div></div>
+      <div class="summary-divider"></div>
+      <div class="summary-col" style="min-width:160px"><div id="disc-badge-wrap"></div><div class="disc-label" style="margin-top:2px">Total (with discount)</div><div class="disc-val total-line" id="total-out">—</div><div class="disc-sub" id="total-sub"></div></div>
+      <div class="summary-actions">
+        <div style="display:flex;flex-direction:column;gap:6px;padding-left:18px">
+          <button onclick="goToMediaPlan('rc')" style="font-size:11px;padding:5px 10px;white-space:nowrap">Build media plan →</button>
+          <button onclick="goToIO('rc')" style="font-size:11px;padding:5px 10px;white-space:nowrap">Generate IO →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note" id="disc-note"></div>
+  <div id="summary-breakdown" style="display:none;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px 18px;margin-top:12px"></div>
+</div>
+
+<!-- ═══ TAB 2: BUNDLE BUILDER ═══ -->
+<div id="tab-bb" class="tab-panel">
+
+  <div class="section-label" style="margin-bottom:4px">Partnership tiers</div>
+  <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:20px;line-height:1.6">Pre-built packages designed for different stages of partnership. All tiers include a commission on qualifying revenue.</p>
+  <div class="preset-grid" id="preset-grid"></div>
+
+  <hr class="sep">
+
+  <div class="section-label" style="margin-bottom:4px">Custom bundle builder</div>
+  <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:20px;line-height:1.6">Select a property, pick goals, and set a budget — we'll recommend the right mix with bundle pricing applied.</p>
+
+  <div class="section-label">Properties <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:11px">(pick all that apply)</span></div>
+  <div class="site-chips" id="bundle-chips"></div>
+
+  <div class="section-label">Goals <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:11px">(pick all that apply)</span></div>
+  <div class="goal-grid" id="goal-grid"></div>
+
+  <div class="section-label">Budget</div>
+  <div class="budget-row">
+    <div class="budget-input-wrap">Monthly<input type="number" class="budget-input" id="budget-monthly" placeholder="e.g. 15000" min="0"></div>
+    <div class="budget-input-wrap">One-time<input type="number" class="budget-input" id="budget-onetime" placeholder="e.g. 10000" min="0"></div>
+    <button class="build-btn" onclick="buildBundle()">Build bundle →</button>
+  </div>
+
+  <div class="bundle-result" id="bundle-result">
+    <div class="bundle-result-header">
+      <div><div class="bundle-result-title" id="bundle-title"></div><div class="bundle-result-sub" id="bundle-sub"></div></div>
+      <div><div class="bundle-price-big" id="bundle-price"></div><div class="bundle-price-small" id="bundle-price-sub"></div></div>
+    </div>
+    <table class="bundle-table" id="bundle-table"></table>
+    <div style="padding:10px 16px;font-size:11px;color:var(--color-text-secondary);border-top:0.5px solid var(--color-border-tertiary)" id="bundle-note"></div>
+    <div style="padding:10px 16px;display:flex;gap:8px;border-top:0.5px solid var(--color-border-tertiary)">
+      <button onclick="goToMediaPlan('bb')" style="font-size:11px;padding:5px 10px">Build media plan →</button>
+      <button onclick="goToIO('bb')" style="font-size:11px;padding:5px 10px">Generate IO →</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ TAB 3: MEDIA PLAN ═══ -->
+<div id="tab-mp" class="tab-panel">
+  <div class="section-label" style="margin-bottom:4px">Media plan builder</div>
+  <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:20px;line-height:1.6">Upload or paste your page-level traffic data to generate a media plan with placement recommendations, estimated reach, timing, and budget allocation.</p>
+
+  <div id="mp-source-notice" style="display:none;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px 16px;margin-bottom:16px;font-size:13px;color:var(--color-text-secondary)"></div>
+
+  <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:16px">
+    <div style="padding:16px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)">
+      <div style="font-size:13px;font-weight:500;margin-bottom:4px">Step 1 — Add your traffic data</div>
+      <div style="font-size:11px;color:var(--color-text-secondary)">Paste from a spreadsheet or upload a CSV. Expected columns: URL, monthly sessions or pageviews, and optionally impressions. Column names are auto-detected.</div>
+    </div>
+    <div style="padding:16px">
+      <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+        <button onclick="document.getElementById('mp-csv-input').click()" style="font-size:12px;padding:6px 12px">Upload CSV</button>
+        <input type="file" id="mp-csv-input" accept=".csv" style="display:none" onchange="handleCSV(this)">
+        <button onclick="togglePaste()" style="font-size:12px;padding:6px 12px" id="paste-btn">Paste data</button>
+        <button onclick="loadSampleData()" style="font-size:12px;padding:6px 12px;color:var(--color-text-tertiary)">Load sample</button>
+      </div>
+      <div id="paste-area" style="display:none">
+        <textarea id="paste-input" placeholder="Paste rows here. First row can be headers. Tab or comma separated.&#10;Example:&#10;URL&#9;Sessions&#9;Impressions&#10;/best-mattresses&#9;45000&#9;120000" style="width:100%;height:140px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:12px;padding:10px;font-family:monospace;resize:vertical"></textarea>
+        <button onclick="parsePaste()" style="margin-top:8px;font-size:12px;padding:6px 14px;background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)">Parse data →</button>
+      </div>
+      <div id="mp-data-preview" style="display:none">
+        <div style="font-size:11px;color:var(--color-text-success);margin-bottom:8px" id="mp-parse-status"></div>
+        <div style="overflow-x:auto;max-height:200px;overflow-y:auto">
+          <table id="mp-preview-table" style="width:100%;border-collapse:collapse;font-size:12px"></table>
+        </div>
+        <button onclick="clearMPData()" style="margin-top:8px;font-size:11px;padding:4px 10px;color:var(--color-text-tertiary)">Clear and re-upload</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mp-config" style="display:none;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:16px">
+    <div style="padding:16px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)">
+      <div style="font-size:13px;font-weight:500;margin-bottom:4px">Step 2 — Configure your plan</div>
+    </div>
+    <div style="padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div>
+        <div class="section-label" style="margin-bottom:6px">Campaign start month</div>
+        <input type="month" id="mp-start-month" style="width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;padding:7px 10px;font-family:inherit">
+      </div>
+      <div>
+        <div class="section-label" style="margin-bottom:6px">Campaign duration</div>
+        <select id="mp-duration" style="width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;padding:7px 10px;font-family:inherit">
+          <option value="1">1 month</option>
+          <option value="2">2 months</option>
+          <option value="3" selected>3 months</option>
+          <option value="6">6 months</option>
+          <option value="12">12 months</option>
+        </select>
+      </div>
+      <div>
+        <div class="section-label" style="margin-bottom:6px">Total budget (optional)</div>
+        <input type="number" id="mp-budget" placeholder="e.g. 50000" style="width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;padding:7px 10px;font-family:inherit">
+      </div>
+      <div>
+        <div class="section-label" style="margin-bottom:6px">Max placements to recommend</div>
+        <select id="mp-max-placements" style="width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;padding:7px 10px;font-family:inherit">
+          <option value="3">Top 3</option>
+          <option value="5" selected>Top 5</option>
+          <option value="10">Top 10</option>
+          <option value="999">All pages</option>
+        </select>
+      </div>
+    </div>
+    <div style="padding:0 16px 16px">
+      <button onclick="generateMediaPlan()" style="font-size:13px;padding:8px 18px;background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)">Generate media plan →</button>
+    </div>
+  </div>
+
+  <div id="mp-output" style="display:none"></div>
+</div>
+
+<!-- ═══ TAB 4: IO GENERATOR ═══ -->
+<div id="tab-io" class="tab-panel">
+  <div class="section-label" style="margin-bottom:4px">IO generator</div>
+  <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:20px;line-height:1.6">Fill in partner details below. Deliverable and pricing information will be pulled from whichever tab you clicked "Generate IO" from.</p>
+
+  <div id="io-source-notice" style="display:none;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px 16px;margin-bottom:16px;font-size:13px;color:var(--color-text-secondary)"></div>
+
+  <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden">
+    <div id="io-form-content">
+      <div style="padding:32px;text-align:center;color:var(--color-text-tertiary);font-size:13px">
+        Click "Generate IO →" from the Rate card or Bundle builder tab to pull your deal details here.
+      </div>
+    </div>
+  </div>
+
+  <div id="io-output" style="display:none;margin-top:20px"></div>
+</div>
+
+<script>
+const SITES=[
+  {id:'fortune',label:'Fortune',color:'#854F0B'},
+  {id:'slp',label:'Sleepopolis',color:'#185FA5'},
+  {id:'mc',label:'Mattress Clarity',color:'#0F6E56'},
+  {id:'mn',label:'Mattress Nerd',color:'#534AB7'},
+  {id:'ggr',label:'Garage Gym Reviews',color:'#3B6D11'},
+  {id:'barbend',label:'Barbend',color:'#993C1D'},
+  {id:'ncoa',label:'NCOA',color:'#7F77DD'},
+  {id:'aarp',label:'AARP',color:'#D85A30'},
+];
+
+const DELIVERABLES=[
+  {id:'tiktok',name:'TikTok post',cadence:'once',cadenceLabel:'Flat fee',hasVideo:true,isReview:false,
+    desc:'30–60 sec vertical video published natively on TikTok. Drives discovery via the For You Page.',
+    goals:['brand_awareness','sales_growth'],
+    fees:{fortune:null,slp:500,mc:500,mn:500,ggr:500,barbend:null,ncoa:null,aarp:null}},
+  {id:'ig_story',name:'Instagram story',cadence:'once',cadenceLabel:'Flat fee',hasVideo:true,isReview:false,
+    desc:'30–60 sec short-form vertical content. Best for time-sensitive offers and swipe-up link traffic.',
+    goals:['brand_awareness','sales_growth'],
+    fees:{fortune:null,slp:500,mc:500,mn:500,ggr:500,barbend:null,ncoa:null,aarp:null}},
+  {id:'ig_post',name:'Instagram post',cadence:'once',cadenceLabel:'Flat fee',hasVideo:true,isReview:false,
+    desc:'Permanent feed content with lasting discoverability via hashtags and Explore.',
+    goals:['brand_awareness','sales_growth'],
+    fees:{fortune:null,slp:750,mc:750,mn:750,ggr:750,barbend:null,ncoa:null,aarp:null}},
+  {id:'youtube',name:'YouTube video',cadence:'once',cadenceLabel:'Flat fee',hasVideo:true,isReview:false,
+    desc:'4–7 min dedicated product review on YouTube, cross-posted to social. High purchase intent, SEO-indexed.',
+    goals:['ai_visibility','sales_growth','brand_awareness'],
+    fees:{fortune:null,slp:10000,mc:10000,mn:10000,ggr:10000,barbend:null,ncoa:10000,aarp:10000}},
+  {id:'whitelist',name:'Meta whitelisting',cadence:'monthly',cadenceLabel:'Per month',hasVideo:false,isReview:false,
+    desc:'Partners run paid ads directly from our social handles using approved creative.',
+    goals:['sales_growth','profitable_growth'],
+    fees:{fortune:null,slp:10000,mc:10000,mn:10000,ggr:10000,barbend:3000,ncoa:null,aarp:null}},
+  {id:'featured',name:'Featured placement',cadence:'once',cadenceLabel:'Flat fee',hasVideo:false,isReview:false,
+    desc:'Newsletter and/or website banner placement. High-visibility awareness driver across our full audience.',
+    goals:['brand_awareness','sales_growth'],
+    fees:{fortune:7500,slp:7500,mc:7500,mn:7500,ggr:7500,barbend:5000,ncoa:7500,aarp:7500}},
+  {id:'sem',name:'Paid search co-op',cadence:'monthly',cadenceLabel:'Per month',hasVideo:false,isReview:false,
+    note:'$10k retainer',
+    desc:'Shared investment in keyword bidding on branded or category terms across our properties.',
+    goals:['ai_visibility','sales_growth','profitable_growth'],
+    fees:{fortune:10000,slp:10000,mc:10000,mn:10000,ggr:10000,barbend:10000,ncoa:10000,aarp:10000}},
+  {id:'creative',name:'Creative licensing',cadence:'monthly',cadenceLabel:'Per month',hasVideo:false,isReview:false,
+    desc:'We produce product-focused creative assets partners use in their own paid campaigns.',
+    goals:['brand_awareness','profitable_growth'],
+    fees:{fortune:10000,slp:5000,mc:5000,mn:5000,ggr:10000,barbend:5000,ncoa:5000,aarp:10000}},
+  {id:'review',name:'Long-form review',cadence:'once',cadenceLabel:'Flat fee',hasVideo:false,isReview:true,
+    note:'+ commission',
+    desc:'In-depth written editorial content — single-brand reviews or listicle roundups — with analysis, pros/cons, and a recommendation. A high-value AEO and SEO asset that compounds over time.',
+    goals:['ai_visibility','sales_growth','profitable_growth'],
+    fees:{fortune:7500,slp:5000,mc:5000,mn:5000,ggr:5000,barbend:2500,ncoa:5000,aarp:10000}},
+];
+
+const GOALS=[
+  {id:'ai_visibility',name:'AI visibility',icon:'◎',desc:'Appear in AI-generated search results and recommendation engines via long-form, SEO-rich content.'},
+  {id:'sales_growth',name:'Increased sales & growth',icon:'↑',desc:'Drive measurable revenue through high-intent audiences, affiliate links, and conversion-focused placements.'},
+  {id:'brand_awareness',name:'Brand awareness',icon:'◈',desc:'Reach new audiences and build brand recognition across multiple channels and content formats.'},
+  {id:'profitable_growth',name:'Profitable growth',icon:'◇',desc:'Maximize efficiency with evergreen content, whitelisting, and paid search that delivers sustained ROI.'},
+];
+
+const PRESET_TIERS=[
+  {
+    label:'Tier 1', name:'Starter', dark:false,
+    lightColor:'#EEEDFE', textColor:'#3C3489', sublabel:null,
+    tagline:'A focused one-time package to test our audience and content quality.',
+    pricing:'$10,000', pricingSub:'One-time fee + commission',
+    items:[
+      {name:'Long-form review',     detail:'×1'},
+      {name:'Featured placement',   detail:'×1'},
+    ],
+    footer:'Best for brands exploring a new channel or testing content-driven performance.',
+    goals:['AI visibility','Brand awareness'],
+  },
+  {
+    label:'Tier 2', name:'Growth', dark:false,
+    lightColor:'#E1F5EE', textColor:'#085041', sublabel:null,
+    tagline:'A more comprehensive one-time package built to drive measurable results.',
+    pricing:'$25,000', pricingSub:'One-time fee + commission',
+    items:[
+      {name:'YouTube video',        detail:'×1'},
+      {name:'Long-form review',     detail:'×2'},
+      {name:'Featured placement',   detail:'×2'},
+      {name:'TikTok post',          detail:'×2'},
+    ],
+    footer:'Best for brands ready to invest in high-intent, multi-format content at scale.',
+    goals:['AI visibility','Sales & growth','Brand awareness'],
+  },
+  {
+    label:'Tier 3', name:'Strategic retainer', dark:false,
+    lightColor:'#FAECE7', textColor:'#712B13', sublabel:null,
+    tagline:'Monthly access to our full suite with dedicated support and priority placement.',
+    pricing:'$50,000/mo', pricingSub:'Monthly retainer + commission',
+    items:[
+      {name:'YouTube videos',       detail:'Up to 2/mo'},
+      {name:'Long-form reviews',    detail:'Up to 2/mo'},
+      {name:'Featured placements',  detail:'Priority access'},
+      {name:'Paid search co-op',    detail:'Included'},
+      {name:'Meta whitelisting',    detail:'Included'},
+      {name:'Creative licensing',   detail:'Included'},
+      {name:'Social content',       detail:'Up to 4/mo'},
+    ],
+    footer:'Best for strategic partners who want dedicated channel ownership and first-look opportunities.',
+    goals:['Full funnel','Always-on growth'],
+  },
+  {
+    label:'Tier 3A', name:'Always-on', dark:true,
+    lightColor:'#2C2C2A', textColor:'#9c9a92', sublabel:'Most strategic',
+    tagline:'Our highest-tier partnership — dedicated talent, first-look inventory, and co-marketing access.',
+    pricing:'$75,000/mo', pricingSub:'Monthly retainer + commission',
+    items:[
+      {name:'All Tier 3 deliverables', detail:'Included'},
+      {name:'Dedicated talent',        detail:'Priority assignment'},
+      {name:'Content strategy',        detail:'Quarterly custom'},
+      {name:'First-look inventory',    detail:'Exclusive access'},
+      {name:'Co-branded campaigns',    detail:'Available'},
+      {name:'Executive reviews',       detail:'Monthly'},
+    ],
+    footer:'Reserved for partners seeking category-level presence and a true co-marketing relationship.',
+    goals:['Full funnel','Category ownership'],
+  },
+];
+
+let activeSites=new Set(),bundleSites=new Set(),activeGoals=new Set();
+let cachedTotals={onceTotal:0,monthlyTotal:0,discount:0,selectedItems:[]};
+// Memory: store checked state and qty per deliverable id, persists across site filter changes
+const delivState={};  // { [id]: { checked: bool, qty: int } }
+
+function fmt(v){return'$'+(v>=1000?(v%1000===0?(v/1000).toFixed(0):(v/1000).toFixed(1))+'k':v);}
+function fmtFull(v){return'$'+v.toLocaleString('en-US');}
+function availSites(d){const p=activeSites.size===0?SITES.map(s=>s.id):[...activeSites];return p.filter(id=>d.fees[id]!==null);}
+function isAvail(d){return availSites(d).length>0;}
+function getFeeDisplay(d){const s=availSites(d);if(!s.length)return null;const v=s.map(x=>d.fees[x]),lo=Math.min(...v),hi=Math.max(...v);return lo===hi?fmt(lo):fmt(lo)+'–'+fmt(hi);}
+function getSub(d){if(activeSites.size===0)return null;const s=availSites(d);if(!s.length)return null;return s.reduce((sum,x)=>sum+d.fees[x],0);}
+function calcDisc(n){return n>=5?.20:n>=3?.15:n>=2?.10:0;}
+
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');btn.classList.add('active');
+}
+
+function initChips(){
+  const w=document.getElementById('chips');
+  SITES.forEach(s=>{const c=document.createElement('div');c.className='chip';c.dataset.id=s.id;c.innerHTML=`<span class="chip-dot" style="background:${s.color}"></span>${s.label}`;c.onclick=()=>toggleSite(s.id);w.appendChild(c);});
+}
+function toggleSite(id){
+  if(activeSites.has(id))activeSites.delete(id);else activeSites.add(id);
+  document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('active',activeSites.has(c.dataset.id)));
+  buildTable(); // preserve state — no checkbox reset
+}
+
+function saveState(){
+  DELIVERABLES.forEach(d=>{
+    const chk=document.getElementById('chk-'+d.id);
+    const qEl=document.getElementById('qty-'+d.id);
+    if(chk) delivState[d.id]={checked:chk.checked, qty:parseInt(qEl?.value)||1};
+  });
+}
+
+function buildTable(){
+  saveState();
+  const tbody=document.getElementById('tbody');tbody.innerHTML='';
+  const noSite=activeSites.size===0;
+  document.getElementById('fee-header').textContent=noSite?'Fee range':activeSites.size>1?'Fee (per site)':'Fee';
+  DELIVERABLES.forEach(d=>{
+    const avail=isAvail(d),tr=document.createElement('tr');tr.id='row-'+d.id;if(!avail)tr.classList.add('hidden-row');
+    const fH=avail?`<div>${getFeeDisplay(d)}</div>${d.note?`<div class="sub-note">${d.note}</div>`:''}`:`<span style="color:var(--color-text-tertiary);font-size:12px">—</span>`;
+    const prevChecked=delivState[d.id]?.checked&&avail;
+    const prevQty=delivState[d.id]?.qty||1;
+    tr.innerHTML=`<td class="check-col"><input type="checkbox" id="chk-${d.id}" ${!avail?'disabled':''} ${prevChecked?'checked':''} onchange="recalc()"></td><td><div class="del-name">${d.name}</div></td><td><div class="del-desc">${d.desc}</div></td><td class="price-cell divider-col" id="fee-${d.id}">${fH}</td><td style="text-align:right"><span class="cadence-pill ${d.cadence==='once'?'pill-once':'pill-monthly'}">${d.cadenceLabel}</span></td><td class="divider-col" style="text-align:right"><input class="qty-input" type="number" id="qty-${d.id}" min="1" max="99" value="${prevQty}" ${!avail?'disabled':''} onchange="recalc()" oninput="recalc()"></td><td class="price-cell divider-col" id="sub-${d.id}">—</td>`;
+    tbody.appendChild(tr);
+  });
+  document.getElementById('no-rows').style.display=DELIVERABLES.filter(d=>isAvail(d)).length===0?'block':'none';
+  recalc();
+}
+
+function recalc(){
+  const noSite=activeSites.size===0;
+  let oT=0,mT=0,cnt=0,oC=0,mC=0,items=[];
+  let anyChecked=false;
+  DELIVERABLES.forEach(d=>{
+    const chk=document.getElementById('chk-'+d.id),qEl=document.getElementById('qty-'+d.id),sEl=document.getElementById('sub-'+d.id);
+    if(!sEl)return;
+    if(!chk||!chk.checked){sEl.innerHTML='—';return;}
+    anyChecked=true; cnt++;
+    const qty=Math.max(1,parseInt(qEl.value)||1);
+    if(noSite){sEl.innerHTML='<span style="color:var(--color-text-tertiary);font-size:11px">Select a site</span>';return;}
+    const sub=getSub(d);if(sub===null){sEl.innerHTML='—';return;}
+    const lt=sub*qty;sEl.textContent=fmt(lt);items.push({d,qty,lineTotal:lt});
+    if(d.cadence==='once'){oT+=lt;oC++;}else{mT+=lt;mC++;}
+  });
+
+  const block=document.getElementById('summary-block'),note=document.getElementById('disc-note');
+  if(!anyChecked){block.style.display='none';note.textContent='';renderSummaryBreakdown([]);return;}
+  block.style.display='block';
+
+  if(noSite){
+    ['once-out','monthly-out','total-out'].forEach(id=>document.getElementById(id).textContent='—');
+    ['once-sub','monthly-sub','total-sub'].forEach(id=>document.getElementById(id).textContent='');
+    document.getElementById('disc-badge-wrap').innerHTML='';
+    // Monthly recurring always shows commission line
+    document.getElementById('monthly-out').textContent='Commission';
+    document.getElementById('monthly-sub').textContent='Performance-based on qualifying revenue';
+    note.textContent='Select one or more properties above to calculate totals.';
+    renderSummaryBreakdown([]);
+    return;
+  }
+
+  const disc=calcDisc(cnt),gT=oT+mT;
+  cachedTotals={onceTotal:oT,monthlyTotal:mT,discount:disc,selectedItems:items,count:cnt};
+  const sav=Math.round(gT*disc),oF=Math.round(oT*(1-disc)),mF=Math.round(mT*(1-disc));
+
+  document.getElementById('once-out').textContent=oT>0?fmt(oF):'—';
+  document.getElementById('once-sub').textContent=oC>0?`${oC} flat-fee item${oC>1?'s':''}${disc>0?' \xb7 '+Math.round(disc*100)+'% discount applied':''}` :'';
+
+  if(mT>0){
+    document.getElementById('monthly-out').textContent=fmt(mF)+'/mo';
+    document.getElementById('monthly-sub').textContent=`${mC} item${mC>1?'s':''}${disc>0?' \xb7 '+Math.round(disc*100)+'% discount applied':''} \xb7 3-month minimum`;
+  } else {
+    document.getElementById('monthly-out').textContent='Commission';
+    document.getElementById('monthly-sub').textContent='Performance-based on qualifying revenue';
+  }
+
+  const totalParts=[];
+  if(oF>0)totalParts.push(fmt(oF)+' flat-fee');
+  if(mF>0)totalParts.push(fmt(mF)+'/mo');
+  totalParts.push('+ commission');
+  document.getElementById('total-out').textContent=totalParts.join(' \xb7 ');
+  document.getElementById('total-sub').textContent=sav>0?`Saving ${fmt(sav)} with ${Math.round(disc*100)}% bundle discount`:'';
+
+  const bw=document.getElementById('disc-badge-wrap');
+  if(disc>0){bw.innerHTML=`<span class="disc-badge">${Math.round(disc*100)}% off</span>`;note.textContent=`${cnt} deliverable type${cnt>1?'s':''} selected across ${activeSites.size} propert${activeSites.size>1?'ies':'y'}. Bundle discount: 2 items = 10%, 3\u20134 = 15%, 5+ = 20%.`;}
+  else{bw.innerHTML='';note.textContent='1 deliverable selected. Add 1 more to unlock 10% bundle pricing.';}
+
+  renderSummaryBreakdown(items,oF,mF,sav,disc,cnt);
+}
+
+function renderSummaryBreakdown(items,oF,mF,sav,disc,cnt){
+  const el=document.getElementById('summary-breakdown');
+  if(!el)return;
+  if(!items||!items.length||activeSites.size===0){el.style.display='none';el.innerHTML='';return;}
+  el.style.display='block';
+  const siteArr=[...activeSites];
+  let html='<div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px">Breakdown by property</div>';
+
+  siteArr.forEach(sId=>{
+    const site=SITES.find(s=>s.id===sId);
+    if(!site)return;
+    const siteItems=items.filter(i=>i.d.fees[sId]!==null);
+    if(!siteItems.length)return;
+    const siteFlat=siteItems.filter(i=>i.d.cadence==='once').reduce((s,i)=>s+i.d.fees[sId]*i.qty,0);
+    const siteMo=siteItems.filter(i=>i.d.cadence==='monthly').reduce((s,i)=>s+i.d.fees[sId]*i.qty,0);
+    const siteFlatFinal=Math.round(siteFlat*(1-disc));
+    const siteMoFinal=Math.round(siteMo*(1-disc));
+    const siteParts=[];
+    if(siteFlatFinal>0)siteParts.push(fmt(siteFlatFinal)+' flat-fee');
+    if(siteMoFinal>0)siteParts.push(fmt(siteMoFinal)+'/mo');
+    siteParts.push('+ commission');
+    html+=`<div style="margin-bottom:14px;padding-bottom:14px;border-bottom:0.5px solid var(--color-border-tertiary)">
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:8px">
+        <span style="width:8px;height:8px;border-radius:50%;background:${site.color};flex-shrink:0;display:inline-block"></span>
+        <span style="font-size:13px;font-weight:500;color:var(--color-text-primary)">${site.label}</span>
+        <span style="margin-left:auto;font-size:13px;font-weight:500;color:var(--color-text-success)">${siteParts.join(' \xb7 ')}</span>
+      </div>`;
+    siteItems.forEach(i=>{
+      const fee=i.d.fees[sId]*i.qty;
+      const feeFinal=Math.round(fee*(1-disc));
+      html+=`<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0 5px 15px;border-bottom:0.5px solid var(--color-border-tertiary)">
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+          <span style="font-size:12px;color:var(--color-text-primary)">${i.d.name}${i.qty>1?' \xd7'+i.qty:''}</span>
+          <span class="cadence-pill ${i.d.cadence==='once'?'pill-once':'pill-monthly'}" style="font-size:10px">${i.d.cadenceLabel}</span>
+          ${i.d.cadence==='monthly'?'<span style="font-size:10px;color:var(--color-text-tertiary)">3-mo min.</span>':''}
+        </div>
+        <span style="font-size:12px;font-weight:500;white-space:nowrap;margin-left:8px">${disc>0?`<span style="text-decoration:line-through;font-weight:400;color:var(--color-text-tertiary);margin-right:5px">${fmt(fee)}</span>`:''}<span style="color:var(--color-text-success)">${fmt(feeFinal)}</span></span>
+      </div>`;
+    });
+    html+='</div>';
+  });
+
+  const grandParts=[];
+  if(oF>0)grandParts.push(fmt(oF)+' flat-fee');
+  if(mF>0)grandParts.push(fmt(mF)+'/mo');
+  grandParts.push('+ commission');
+  html+=`<div style="display:flex;justify-content:space-between;align-items:flex-start;padding-top:4px">
+    <div>
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Total \xb7 ${siteArr.length} propert${siteArr.length>1?'ies':'y'} \xb7 ${cnt} deliverable type${cnt>1?'s':''}</div>
+      ${disc>0?`<div style="font-size:11px;color:var(--color-text-success);margin-top:3px">${Math.round(disc*100)}% bundle discount applied \u2014 saving ${fmt(sav)}</div>`:''}
+      ${mF>0?'<div style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px">Monthly items require a 3-month minimum commitment</div>':''}
+    </div>
+    <div style="text-align:right;font-size:14px;font-weight:500;color:var(--color-text-success);white-space:nowrap;margin-left:16px">${grandParts.join(' \xb7 ')}</div>
+  </div>
+  <div style="font-size:11px;color:var(--color-text-tertiary);margin-top:12px;padding-top:10px;border-top:0.5px solid var(--color-border-tertiary)">All deals include a performance-based commission on qualifying revenue in addition to the flat fees shown above.</div>`;
+  el.innerHTML=html;
+}
+
+function renderPresetTiers(){
+  const grid=document.getElementById('preset-grid');
+  PRESET_TIERS.forEach(t=>{
+    const rows=t.items.map(item=>`
+      <div class="preset-item">
+        <span class="preset-item-name">${item.name}</span>
+        <span class="preset-item-detail">${item.detail}</span>
+      </div>`).join('');
+    const hdrBg=t.dark?'#2C2C2A':t.lightColor;
+    const nameColor=t.dark?'#e8e6de':'var(--color-text-primary)';
+    const taglineColor=t.dark?'#9c9a92':'var(--color-text-secondary)';
+    const priceColor=t.dark?'#e8e6de':'var(--color-text-primary)';
+    const psubColor=t.dark?'#6a6862':'var(--color-text-tertiary)';
+    const hdrBorder=t.dark?'border-bottom:0.5px solid rgba(255,255,255,0.08)':'border-bottom:0.5px solid var(--color-border-tertiary)';
+    const card=document.createElement('div');card.className='preset-card';
+    card.innerHTML=`
+      <div class="preset-header${t.dark?' dark':''}" style="background:${hdrBg};${hdrBorder}">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div class="preset-tier-label" style="color:${t.textColor}">${t.label}</div>
+          ${t.sublabel?`<span class="sublabel-pill">${t.sublabel}</span>`:''}
+        </div>
+        <div class="preset-name" style="color:${nameColor}">${t.name}</div>
+        <div class="preset-tagline" style="color:${taglineColor}">${t.tagline}</div>
+        <div class="preset-price" style="color:${priceColor}">${t.pricing}</div>
+        <div class="preset-price-sub" style="color:${psubColor}">${t.pricingSub}</div>
+      </div>
+      <div class="preset-body">
+        ${rows}
+        <div class="preset-footer">${t.footer}</div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function initBundleChips(){
+  const w=document.getElementById('bundle-chips');
+  SITES.forEach(s=>{const c=document.createElement('div');c.className='chip';c.dataset.id=s.id;c.innerHTML=`<span class="chip-dot" style="background:${s.color}"></span>${s.label}`;c.onclick=()=>{if(bundleSites.has(s.id))bundleSites.delete(s.id);else bundleSites.add(s.id);document.querySelectorAll('#bundle-chips .chip').forEach(ch=>ch.classList.toggle('active',bundleSites.has(ch.dataset.id)));};w.appendChild(c);});
+}
+function initGoalCards(){
+  const grid=document.getElementById('goal-grid');
+  GOALS.forEach(g=>{const card=document.createElement('div');card.className='goal-card';card.dataset.id=g.id;card.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px"><div style="font-size:18px">${g.icon}</div><div class="goal-check"></div></div><div class="goal-name">${g.name}</div><div class="goal-desc">${g.desc}</div>`;card.onclick=()=>{if(activeGoals.has(g.id))activeGoals.delete(g.id);else activeGoals.add(g.id);card.classList.toggle('active',activeGoals.has(g.id));};grid.appendChild(card);});
+}
+
+function buildBundle(){
+  if(bundleSites.size===0){alert('Please select at least one property.');return;}
+  if(activeGoals.size===0){alert('Please select at least one goal.');return;}
+
+  const rawMonthly=parseFloat(document.getElementById('budget-monthly').value);
+  const rawOnetime=parseFloat(document.getElementById('budget-onetime').value);
+  const hasMoBudget=rawMonthly>0;
+  const hasOtBudget=rawOnetime>0;
+  const bM=hasMoBudget?rawMonthly:0;
+  const bO=hasOtBudget?rawOnetime:0;
+  const siteArr=[...bundleSites];
+  const goalArr=[...activeGoals];
+  const goalNames=goalArr.map(id=>GOALS.find(g=>g.id===id)?.name).filter(Boolean);
+
+  const res=document.getElementById('bundle-result');res.style.display='block';
+
+  if(!hasMoBudget&&!hasOtBudget){
+    document.getElementById('bundle-title').textContent='No budget provided';
+    document.getElementById('bundle-sub').textContent='Enter a monthly or flat-fee budget above, or both.';
+    document.getElementById('bundle-price').textContent='';document.getElementById('bundle-price-sub').textContent='';
+    document.getElementById('bundle-table').innerHTML='';document.getElementById('bundle-note').innerHTML='';
+    return;
+  }
+
+  const goalReasonMap={
+    ai_visibility:'long-form written content that AI models index and cite',
+    sales_growth:'high-intent placements that reach audiences actively researching products',
+    brand_awareness:'multi-format distribution across our editorial properties',
+    profitable_growth:'evergreen content and performance-driven placements that compound over time',
+  };
+
+  function scoredCandidates(sites){
+    return DELIVERABLES
+      .filter(d=>sites.some(s=>d.fees[s]!==null))
+      .map(d=>{
+        const availForSites=sites.filter(s=>d.fees[s]!==null);
+        const fee=availForSites.reduce((sum,s)=>sum+d.fees[s],0);
+        const score=d.goals.filter(g=>activeGoals.has(g)).length;
+        return{...d,fee,availForSites,score};
+      })
+      .filter(d=>d.score>0)
+      .filter(d=>d.cadence==='once'?hasOtBudget:hasMoBudget)
+      .sort((a,b)=>b.score-a.score);
+  }
+
+  function tryBuild(sites){
+    const cands=scoredCandidates(sites);
+    let sel=[],rO=0,rM=0;
+    for(const d of cands){
+      if(d.cadence==='once'&&rO+d.fee<=bO){sel.push(d);rO+=d.fee;}
+      else if(d.cadence==='monthly'&&rM+d.fee<=bM){sel.push(d);rM+=d.fee;}
+      if(sel.length>=6)break;
+    }
+    return{sel,rO,rM};
+  }
+
+  let {sel,rO,rM}=tryBuild(siteArr);
+  let usedSites=siteArr;
+  let budgetNote='';
+
+  if(sel.length===0&&siteArr.length>1){
+    let best=null,bestSite=null,bestScore=0;
+    for(const sId of siteArr){
+      const r=tryBuild([sId]);
+      if(r.sel.length>bestScore){bestScore=r.sel.length;best=r;bestSite=sId;}
+    }
+    if(best&&best.sel.length>0){
+      sel=best.sel;rO=best.rO;rM=best.rM;usedSites=[bestSite];
+      const sn=SITES.find(s=>s.id===bestSite)?.label;
+      budgetNote=`Budget was too low to cover all selected properties. Showing best match for ${sn} only.`;
+    }
+  }
+
+  if(sel.length===0){
+    document.getElementById('bundle-title').textContent='Budget too low for flat-fee options';
+    document.getElementById('bundle-sub').textContent='Goals: '+goalNames.join(', ');
+    document.getElementById('bundle-price').textContent='Performance-based only';
+    document.getElementById('bundle-price-sub').textContent='';
+    document.getElementById('bundle-table').innerHTML='';
+    document.getElementById('bundle-note').innerHTML='<div>Your current budget is below our minimum for any flat-fee placements on these properties. We can discuss a performance-based commission arrangement at a premium rate \u2014 reach out to explore options.</div>';
+    return;
+  }
+
+  const disc=calcDisc(sel.length),oF=Math.round(rO*(1-disc)),mF=Math.round(rM*(1-disc)),sav=Math.round((rO+rM)*disc);
+  const siteNames=usedSites.map(id=>SITES.find(s=>s.id===id)?.label).filter(Boolean).join(', ');
+  const flatCount=sel.filter(d=>d.cadence==='once').length;
+  const moCount=sel.filter(d=>d.cadence==='monthly').length;
+  const countNote=[flatCount>0?`${flatCount} flat-fee item${flatCount>1?'s':''}`:null,moCount>0?`${moCount} monthly item${moCount>1?'s':''}`:null].filter(Boolean).join(', ');
+  const reasons=goalArr.map(g=>goalReasonMap[g]).filter(Boolean);
+  const whyCopy=`This bundle is built for ${goalNames.join(' and ')}. It prioritizes ${reasons.join(' and ')}, giving you ${sel.length} deliverable type${sel.length>1?'s':''} across ${usedSites.length} propert${usedSites.length>1?'ies':'y'}.`;
+
+  const pts=[];if(oF>0)pts.push(fmt(oF)+' flat-fee');if(mF>0)pts.push(fmt(mF)+'/mo');pts.push('+ commission');
+  const rows=sel.map(d=>`<tr>
+    <td><div style="font-weight:500;font-size:13px">${d.name}</div></td>
+    <td><span class="cadence-pill ${d.cadence==='once'?'pill-once':'pill-monthly'}" style="font-size:10px">${d.cadenceLabel}</span></td>
+    <td class="amt">${fmt(d.fee)}</td>
+    <td class="amt" style="color:var(--color-text-success)">${fmt(Math.round(d.fee*(1-disc)))}</td>
+  </tr>`).join('');
+
+  document.getElementById('bundle-title').textContent=`Custom bundle \u2014 ${siteNames}`;
+  document.getElementById('bundle-sub').textContent=`Goals: ${goalNames.join(', ')} \xb7 ${countNote}`;
+  document.getElementById('bundle-price').textContent=pts.join(' \xb7 ');
+  document.getElementById('bundle-price-sub').textContent=disc>0?`Saving ${fmt(sav)} with ${Math.round(disc*100)}% bundle discount`:'';
+  document.getElementById('bundle-table').innerHTML=`<tr style="background:var(--color-background-secondary)">
+    <th style="padding:8px 16px;font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;text-align:left">Deliverable</th>
+    <th style="padding:8px 16px;font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;text-align:left">Cadence</th>
+    <th style="padding:8px 16px;font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;text-align:right">${usedSites.length>1?'Combined fee':'List price'}</th>
+    <th style="padding:8px 16px;font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;text-align:right">Bundle price</th>
+  </tr>${rows}`;
+
+  const noteLines=[whyCopy];
+  if(disc>0)noteLines.push(`${Math.round(disc*100)}% bundle discount applied \u2014 saving ${fmt(sav)}.`);
+  if(moCount>0)noteLines.push('Monthly items require a 3-month minimum commitment.');
+  if(budgetNote)noteLines.push(budgetNote);
+  noteLines.push('All content maintains editorial integrity. Commission on qualifying revenue applies in addition to fees shown.');
+  document.getElementById('bundle-note').innerHTML=noteLines.map(l=>`<div style="margin-bottom:4px">${l}</div>`).join('');
+}
+
+initChips();buildTable();initBundleChips();initGoalCards();renderPresetTiers();
+
+// ── NAVIGATION ──
+function goToTab(id){
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('tab-'+id).classList.add('active');
+  document.getElementById('tabbtn-'+id).classList.add('active');
+}
+
+function goToMediaPlan(sourceTab){
+  window._mpSource = sourceTab==='rc' ? getRCContext() : getBBContext();
+  var notice = document.getElementById('mp-source-notice');
+  if(window._mpSource && window._mpSource.summary){
+    notice.style.display='block';
+    notice.innerHTML='<strong>Pulled from ' + (sourceTab==='rc'?'Rate card':'Bundle builder') + ':</strong> ' + window._mpSource.summary;
+  } else {
+    notice.style.display='none';
+  }
+  goToTab('mp');
+  window.scrollTo(0,0);
+}
+
+function goToIO(sourceTab){
+  window._ioSource = sourceTab==='rc' ? getRCContext() : getBBContext();
+  renderIOForm(window._ioSource, sourceTab);
+  goToTab('io');
+  window.scrollTo(0,0);
+}
+
+function getRCContext(){
+  var items = cachedTotals.selectedItems||[];
+  if(!items.length) return null;
+  var sites=[...activeSites].map(function(id){return SITES.find(function(s){return s.id===id;})?.label;}).filter(Boolean);
+  var disc=cachedTotals.discount||0;
+  var oF=Math.round((cachedTotals.onceTotal||0)*(1-disc));
+  var mF=Math.round((cachedTotals.monthlyTotal||0)*(1-disc));
+  var parts=[];
+  if(oF>0)parts.push(fmt(oF)+' flat-fee');
+  if(mF>0)parts.push(fmt(mF)+'/mo');
+  parts.push('+ commission');
+  var totalStr=parts.join(' \xb7 ');
+  return{
+    source:'Rate card', sites:sites,
+    items:items.map(function(i){return{name:i.d.name,cadence:i.d.cadence,qty:i.qty,lineTotal:i.lineTotal,delivId:i.d.id};}),
+    oF:oF,mF:mF,disc:disc,
+    summary:sites.join(', ')+' \xb7 '+items.length+' deliverable type'+(items.length>1?'s':'')+' \xb7 '+totalStr,
+    totalStr:totalStr,
+    hasVideo:items.some(function(i){return ['youtube','tiktok','ig_story','ig_post'].includes(i.d.id);}),
+    hasReview:items.some(function(i){return i.d.id==='review';})
+  };
+}
+
+function getBBContext(){
+  var titleEl=document.getElementById('bundle-title');
+  var priceEl=document.getElementById('bundle-price');
+  if(!titleEl||!titleEl.textContent||titleEl.textContent==='No matches found'||titleEl.textContent==='Budget too low for flat-fee options'||titleEl.textContent==='No budget provided') return null;
+  var sites=[...bundleSites].map(function(id){return SITES.find(function(s){return s.id===id;})?.label;}).filter(Boolean);
+  var rows=[...document.querySelectorAll('#bundle-table tr')].slice(1).map(function(tr){
+    var cells=[...tr.querySelectorAll('td')];
+    if(!cells.length) return null;
+    return{name:cells[0]?.textContent?.trim(),cadence:cells[1]?.textContent?.includes('month')?'monthly':'once',bundlePrice:cells[3]?.textContent?.trim()};
+  }).filter(Boolean);
+  return{
+    source:'Bundle builder', sites:sites, items:rows,
+    summary:titleEl.textContent+' \xb7 '+(priceEl?.textContent||''),
+    totalStr:priceEl?.textContent||'',
+    hasVideo:rows.some(function(r){return /youtube|tiktok|instagram/i.test(r.name);}),
+    hasReview:rows.some(function(r){return /long-form review/i.test(r.name);})
+  };
+}
+
+// ── IO GENERATOR ──
+function renderIOForm(ctx, sourceTab){
+  var notice=document.getElementById('io-source-notice');
+  var form=document.getElementById('io-form-content');
+  document.getElementById('io-output').style.display='none';
+  if(!ctx){
+    notice.style.display='block';
+    notice.textContent='No '+(sourceTab==='rc'?'rate card selections':'bundle')+' found. Go to the '+(sourceTab==='rc'?'Rate card':'Bundle builder')+' tab, make your selections, then click "Generate IO".';
+    form.innerHTML='<div style="padding:32px;text-align:center;color:var(--color-text-tertiary);font-size:13px">No deal details found. Please make selections first.</div>';
+    return;
+  }
+  notice.style.display='block';
+  notice.innerHTML='<strong>Source: '+ctx.source+'</strong> \u2014 '+ctx.summary;
+  var html='<div style="display:grid;grid-template-columns:1fr 1fr;gap:0">';
+  html+=ioField('Partner company name','io-partner','text','e.g. Hatch, Purple, Casper');
+  html+=ioField('Partner contact name','io-contact','text','Full name');
+  html+=ioField('Contact email','io-email','email','partner@brand.com');
+  html+=ioField('Accounts payable email','io-ap-email','email','Leave blank if same as above');
+  html+=ioField('Talent or property name(s)','io-talent','text','Creator name or property');
+  html+=ioField('Payment method','io-payment','select','',['Direct invoice (Net 30)','Through a network']);
+  html+=ioFieldFull('Network name (if applicable)','io-network','text','e.g. Impact, CJ Affiliate');
+  html+=ioFieldFull('Scope of work','io-scope','textarea','Describe what Pillar4 will produce...');
+  html+='</div>';
+  if(ctx.hasVideo){
+    html+='<div style="border-top:0.5px solid var(--color-border-tertiary);padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:0">';
+    html+=ioField('Paid advertising rights','io-paid-ads','select','',['No \u2014 organic use only','Yes \u2014 included in this agreement','Yes \u2014 requires a separate written agreement']);
+    html+=ioField('Revision rounds included','io-revisions','select','',['1 round','2 rounds','3 rounds']);
+    html+='</div>';
+  }
+  if(ctx.hasReview){
+    html+='<div style="border-top:0.5px solid var(--color-border-tertiary);padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:0">';
+    html+=ioField('Position guarantee','io-position','select','',['No position guarantee','Top 3 in relevant roundup','Top 5 in relevant roundup','Featured / #1 position']);
+    html+=ioField('Commission structure','io-commission','select','',['Flat fee only','Affiliate commission on qualifying purchases','Revenue share (specify in scope)']);
+    html+='</div>';
+  }
+  html+='<div style="padding:16px;border-top:0.5px solid var(--color-border-tertiary);display:flex;gap:10px;align-items:center">';
+  html+='<button onclick="submitIOForm()" style="font-size:13px;padding:8px 18px;background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)">Generate IO draft \u2192</button>';
+  html+='<span style="font-size:11px;color:var(--color-text-tertiary)">Produces a complete IO document you can copy or save</span>';
+  html+='</div>';
+  form.innerHTML=html;
+}
+
+function ioField(label,id,type,placeholder,options){
+  var s='padding:14px 16px;border-bottom:0.5px solid var(--color-border-tertiary)';
+  var lbl='<div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">'+label+'</div>';
+  var inp;
+  if(type==='select'){
+    inp='<select id="'+id+'" style="width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;padding:7px 10px;font-family:inherit">'+(options||[]).map(function(o){return '<option>'+o+'</option>';}).join('')+'</select>';
+  } else {
+    inp='<input type="'+type+'" id="'+id+'" placeholder="'+placeholder+'" style="width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;padding:7px 10px;font-family:inherit">';
+  }
+  return '<div style="'+s+'">'+lbl+inp+'</div>';
+}
+
+function ioFieldFull(label,id,type,placeholder){
+  var s='padding:14px 16px;border-bottom:0.5px solid var(--color-border-tertiary);grid-column:1/-1';
+  var lbl='<div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">'+label+'</div>';
+  var inp=type==='textarea'
+    ?'<textarea id="'+id+'" placeholder="'+placeholder+'" style="width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;padding:7px 10px;font-family:inherit;resize:vertical;min-height:80px"></textarea>'
+    :'<input type="text" id="'+id+'" placeholder="'+placeholder+'" style="width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;padding:7px 10px;font-family:inherit">';
+  return '<div style="'+s+'">'+lbl+inp+'</div>';
+}
+
+function gv(id){var el=document.getElementById(id);return el?(el.value||'').trim():'';}
+
+function submitIOForm(){
+  var ctx=window._ioSource;
+  if(!ctx){alert('No deal context. Please go back and make selections first.');return;}
+  var partner=gv('io-partner'),contact=gv('io-contact'),email=gv('io-email');
+  if(!partner||!contact||!email){alert('Please fill in partner name, contact name, and email.');return;}
+  var apEmail=gv('io-ap-email')||email;
+  var talent=gv('io-talent');
+  var payment=gv('io-payment');
+  var network=gv('io-network');
+  var scope=gv('io-scope');
+  var paidAds=gv('io-paid-ads');
+  var revisions=gv('io-revisions');
+  var position=gv('io-position');
+  var commission=gv('io-commission');
+  var today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  var sites=(ctx.sites||[]).join(', ');
+  var delivLines='';
+  if(ctx.items&&ctx.items.length){
+    delivLines=ctx.items.map(function(i){
+      if(i.lineTotal!=null) return (i.name||'')+' x'+(i.qty||1)+' - '+fmt(i.lineTotal);
+      return (i.name||'')+' - '+(i.bundlePrice||'');
+    }).join('\n');
+  }
+  var sep='\n'+'-'.repeat(40)+'\n';
+  var io='PILLAR4 MEDIA - PARTNERSHIP INSERTION ORDER\n';
+  io+='='.repeat(50)+'\n\n';
+  io+='Date: '+today+'\n\n';
+  io+='PARTIES\nPillar4 Media (Media Company)\n'+partner+' (Partner)\n\n';
+  io+='PARTNER CONTACT\n'+contact+'\n'+email+(apEmail!==email?'\n'+apEmail:'')+'\n\n';
+  io+='MEDIA PROPERTIES\n'+sites+'\n\n';
+  io+='TALENT / PROPERTY\n'+(talent||'[To be confirmed]')+'\n\n';
+  io+=sep+'DELIVERABLES'+sep;
+  io+=delivLines+'\n\n';
+  io+='TOTAL: '+ctx.totalStr+'\n';
+  io+='\n[Start and end dates TBD - to be confirmed upon signature]\n\n';
+  io+=sep+'SCOPE OF WORK'+sep;
+  io+=(scope||'[Scope to be detailed here]')+'\n\n';
+  io+='APPROVAL PROCESS\n';
+  io+='Pricing includes up to '+(revisions||'two (2)')+' rounds of minor revisions per deliverable. Major concept changes after script or brief approval may incur additional fees.\n\n';
+  io+='EDITORIAL INTEGRITY\n';
+  io+='All content published on Pillar4 Media properties maintains editorial integrity and honesty. Pillar4 Media retains full editorial control. Opinions, rankings, and recommendations reflect genuine editorial judgment and are not influenced by the commercial relationship with the partner. The sponsored nature of the content will be clearly disclosed.\n\n';
+  if(ctx.hasVideo){
+    io+='CONTENT USAGE RIGHTS\n';
+    io+='Organic Usage: '+partner+' is granted a perpetual, non-exclusive license to link to or embed published content URLs on their official website and owned social media channels.\n';
+    io+='Paid Advertising: '+(paidAds==='No - organic use only'?partner+' does not have the right to use content for paid advertising without a separate written agreement.':paidAds)+'\n\n';
+  }
+  if(ctx.hasReview){
+    io+='LONG-FORM REVIEW TERMS\n';
+    io+='Position: '+(position||'No position guarantee')+'\n';
+    io+='Commission: '+(commission||'Flat fee only')+'\n\n';
+  }
+  io+='PAYMENT TERMS\n';
+  io+='Method: '+payment+(network?' via '+network:'')+'\n';
+  io+='Terms: Net 30. Invoice sent upon signature.\n';
+  io+='Invoice to: '+email+(apEmail!==email?' and '+apEmail:'')+'\n';
+  if(ctx.mF>0) io+='Monthly recurring fees invoiced at start of each period. 3-month minimum applies.\n';
+  io+='\nFTC DISCLOSURE\n';
+  io+='Pillar4 Media will provide clear disclosures per FTC guidelines. Affiliate links include a standard commission disclaimer.\n\n';
+  io+=sep+'SIGNATURES'+sep+'\n';
+  io+='Partner Signature: _________________________ Date: _____________\n'+contact+' / '+partner+'\n\n';
+  io+='Pillar4 Media Signature: ___________________ Date: _____________\n';
+
+  var out=document.getElementById('io-output');
+  out.style.display='block';
+  out.innerHTML=
+    '<div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden">'+
+    '<div style="padding:14px 16px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);display:flex;justify-content:space-between;align-items:center">'+
+    '<div style="font-size:13px;font-weight:500">IO draft - '+partner+'</div>'+
+    '<button onclick="copyIO()" style="font-size:12px;padding:5px 12px">Copy to clipboard</button>'+
+    '</div>'+
+    '<pre id="io-text" style="padding:20px;font-size:12px;line-height:1.7;white-space:pre-wrap;color:var(--color-text-primary)">'+io+'</pre>'+
+    '</div>';
+  out.scrollIntoView({behavior:'smooth'});
+}
+
+function copyIO(){
+  var text=document.getElementById('io-text')?document.getElementById('io-text').textContent:'';
+  navigator.clipboard.writeText(text).then(function(){
+    var btn=event.target;btn.textContent='Copied!';
+    setTimeout(function(){btn.textContent='Copy to clipboard';},2000);
+  });
+}
+
+// ── MEDIA PLAN ──
+var mpRows=[];
+
+function togglePaste(){
+  var a=document.getElementById('paste-area');
+  a.style.display=a.style.display==='none'?'block':'none';
+}
+
+function handleCSV(input){
+  var file=input.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){parseRawData(e.target.result,',');};
+  reader.readAsText(file);
+}
+
+function parsePaste(){
+  var raw=document.getElementById('paste-input')?document.getElementById('paste-input').value:'';
+  var delim=raw.includes('\t')?'\t':',';
+  parseRawData(raw,delim);
+}
+
+function loadSampleData(){
+  var rows=[
+    'URL\tSessions\tImpressions',
+    '/best-mattresses-for-back-pain\t82000\t210000',
+    '/best-mattress\t145000\t380000',
+    '/purple-mattress-review\t34000\t88000',
+    '/saatva-mattress-review\t29000\t72000',
+    '/best-mattress-for-side-sleepers\t61000\t155000',
+    '/casper-review\t22000\t54000',
+    '/best-mattresses-2024\t98000\t245000'
+  ];
+  parseRawData(rows.join('\n'),'\t');
+}
+
+function parseRawData(raw,delim){
+  var lines=raw.trim().split('\n').filter(function(l){return l.trim();});
+  if(lines.length<2){alert('Need at least a header row and one data row.');return;}
+  var headers=lines[0].split(delim).map(function(h){return h.trim().toLowerCase().replace(/['"]/g,'');});
+  var urlIdx=headers.findIndex(function(h){return /url|page|path|slug/.test(h);});
+  var sessIdx=headers.findIndex(function(h){return /session|visit|traffic|click/.test(h);});
+  var pvIdx=headers.findIndex(function(h){return /pageview|view|pv/.test(h);});
+  var impIdx=headers.findIndex(function(h){return /impress|search|organic/.test(h);});
+  var trafficIdx=sessIdx>=0?sessIdx:pvIdx>=0?pvIdx:-1;
+  if(urlIdx<0||trafficIdx<0){alert('Could not detect URL and traffic columns. Headers should include words like URL, Sessions or Pageviews.');return;}
+  mpRows=lines.slice(1).map(function(line){
+    var cells=line.split(delim).map(function(c){return c.trim().replace(/['"]/g,'');});
+    return{url:cells[urlIdx]||'',sessions:parseFloat(cells[trafficIdx])||0,impressions:impIdx>=0?parseFloat(cells[impIdx])||0:0};
+  }).filter(function(r){return r.url&&r.sessions>0;}).sort(function(a,b){return b.sessions-a.sessions;});
+  showMPPreview();
+}
+
+function showMPPreview(){
+  document.getElementById('mp-data-preview').style.display='block';
+  document.getElementById('paste-area').style.display='none';
+  document.getElementById('mp-config').style.display='block';
+  document.getElementById('mp-parse-status').textContent=mpRows.length+' pages loaded, sorted by traffic';
+  var hasImp=mpRows.length>0&&mpRows[0].impressions>0;
+  var topRows=mpRows.slice(0,5);
+  var thead='<tr style="background:var(--color-background-secondary)">';
+  thead+='<th style="padding:6px 10px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-align:left">URL</th>';
+  thead+='<th style="padding:6px 10px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-align:right">Sessions</th>';
+  if(hasImp) thead+='<th style="padding:6px 10px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-align:right">Impressions</th>';
+  thead+='</tr>';
+  var tbody=topRows.map(function(r){
+    return '<tr>'
+      +'<td style="padding:5px 10px;font-size:11px;border-bottom:0.5px solid var(--color-border-tertiary)">'+r.url+'</td>'
+      +'<td style="padding:5px 10px;font-size:11px;border-bottom:0.5px solid var(--color-border-tertiary);text-align:right">'+r.sessions.toLocaleString()+'</td>'
+      +(hasImp?'<td style="padding:5px 10px;font-size:11px;border-bottom:0.5px solid var(--color-border-tertiary);text-align:right">'+(r.impressions>0?r.impressions.toLocaleString():'—')+'</td>':'')
+      +'</tr>';
+  }).join('');
+  var more=mpRows.length>5?'<tr><td colspan="3" style="padding:5px 10px;font-size:11px;color:var(--color-text-tertiary)">+ '+(mpRows.length-5)+' more pages</td></tr>':'';
+  document.getElementById('mp-preview-table').innerHTML=thead+tbody+more;
+  var d=new Date();d.setMonth(d.getMonth()+1);
+  var y=d.getFullYear(),mo=String(d.getMonth()+1).padStart(2,'0');
+  document.getElementById('mp-start-month').value=y+'-'+mo;
+}
+
+function clearMPData(){
+  mpRows=[];
+  ['mp-data-preview','mp-config','mp-output'].forEach(function(id){document.getElementById(id).style.display='none';});
+  document.getElementById('mp-csv-input').value='';
+}
+
+function generateMediaPlan(){
+  if(!mpRows.length){alert('Please upload or paste traffic data first.');return;}
+  var startMonth=document.getElementById('mp-start-month').value;
+  var duration=parseInt(document.getElementById('mp-duration').value)||3;
+  var budget=parseFloat(document.getElementById('mp-budget').value)||0;
+  var maxPlacements=parseInt(document.getElementById('mp-max-placements').value)||5;
+  var ctx=window._mpSource;
+  var planDeliverables=ctx&&ctx.items&&ctx.items.length
+    ?ctx.items.map(function(i){return{name:i.name,cadence:i.cadence||'once',qty:i.qty||1};})
+    :[{name:'Long-form review',cadence:'once',qty:1},{name:'Featured placement',cadence:'once',qty:1},{name:'YouTube video',cadence:'once',qty:1}];
+  var topPages=mpRows.slice(0,maxPlacements);
+  var totalSessions=topPages.reduce(function(s,r){return s+r.sessions;},0);
+  var totalImpressions=topPages.reduce(function(s,r){return s+r.impressions;},0);
+  var hasImpressions=totalImpressions>0;
+  var hasVideo=planDeliverables.some(function(d){return /youtube|video/i.test(d.name);});
+  var hasSocial=planDeliverables.some(function(d){return /tiktok|instagram|social/i.test(d.name);});
+  var ytEst=hasVideo?85000:0;
+  var socialEst=hasSocial?42000:0;
+  var totalReach=totalSessions+ytEst+socialEst;
+  var onceDelivs=planDeliverables.filter(function(d){return d.cadence==='once';});
+  var moDelivs=planDeliverables.filter(function(d){return d.cadence==='monthly';});
+  var placements=topPages.map(function(page,i){
+    var assigned=[];
+    if(i<onceDelivs.length)assigned.push(onceDelivs[i].name);
+    if(moDelivs.length)assigned.push(moDelivs[0].name);
+    return Object.assign({},page,{assigned:assigned,share:page.sessions/totalSessions});
+  });
+  var months=[];
+  for(var i=0;i<duration;i++){
+    var md=new Date(startMonth+'-01');
+    md.setMonth(md.getMonth()+i);
+    months.push(md.toLocaleDateString('en-US',{month:'long',year:'numeric'}));
+  }
+
+  var html='';
+
+  // Reach cards
+  var cols=1+(hasImpressions?1:0)+(hasVideo?1:0)+(hasSocial?1:0)+1;
+  html+='<div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:14px">';
+  html+='<div style="padding:14px 16px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary)">';
+  html+='<div style="font-size:14px;font-weight:500">Estimated total reach</div>';
+  html+='<div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">Across all placements over '+duration+' month'+(duration>1?'s':'')+'</div></div>';
+  html+='<div style="padding:16px;display:grid;grid-template-columns:repeat('+cols+',1fr);gap:16px">';
+  html+=statCard('Editorial reach',totalSessions.toLocaleString(),'Monthly sessions on selected pages','');
+  if(hasImpressions)html+=statCard('Search impressions',totalImpressions.toLocaleString(),'Monthly organic impressions','');
+  if(hasVideo)html+=statCard('YouTube (est.)','~'+ytEst.toLocaleString(),'Estimated views per video','');
+  if(hasSocial)html+=statCard('Social (est.)','~'+socialEst.toLocaleString(),'Estimated impressions across posts','');
+  html+=statCard('Total estimated reach',totalReach.toLocaleString(),'Combined across all channels','var(--color-text-success)');
+  html+='</div>';
+  if(hasVideo||hasSocial)html+='<div style="padding:0 16px 14px;font-size:11px;color:var(--color-text-tertiary)">YouTube and social reach are estimates. Actual results vary.</div>';
+  html+='</div>';
+
+  // Placements table
+  html+='<div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:14px">';
+  html+='<div style="padding:14px 16px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary)">';
+  html+='<div style="font-size:14px;font-weight:500">Recommended placements</div>';
+  html+='<div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">Top pages by traffic with matched deliverables</div></div>';
+  html+='<table style="width:100%;border-collapse:collapse;font-size:12px">';
+  html+='<tr style="background:var(--color-background-secondary)">';
+  html+=th('Page / URL','left')+th('Monthly sessions','right');
+  if(hasImpressions)html+=th('Impressions','right');
+  html+=th('Recommended deliverable','left');
+  if(budget>0)html+=th('Budget allocation','right');
+  html+='</tr>';
+  placements.forEach(function(p){
+    html+='<tr style="border-bottom:0.5px solid var(--color-border-tertiary)">';
+    html+='<td style="padding:10px 14px;font-size:11px;font-family:monospace;word-break:break-all">'+p.url+'</td>';
+    html+='<td style="padding:10px 14px;font-size:12px;text-align:right">'+p.sessions.toLocaleString()+'</td>';
+    if(hasImpressions)html+='<td style="padding:10px 14px;font-size:12px;text-align:right">'+(p.impressions>0?p.impressions.toLocaleString():'—')+'</td>';
+    html+='<td style="padding:10px 14px;font-size:12px;color:var(--color-text-secondary)">'+(p.assigned.join(', ')||'—')+'</td>';
+    if(budget>0)html+='<td style="padding:10px 14px;font-size:12px;text-align:right;color:var(--color-text-success);font-weight:500">$'+Math.round(p.share*budget).toLocaleString()+'</td>';
+    html+='</tr>';
+  });
+  html+='</table></div>';
+
+  // Calendar
+  html+='<div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:14px">';
+  html+='<div style="padding:14px 16px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary)">';
+  html+='<div style="font-size:14px;font-weight:500">Content calendar</div>';
+  html+='<div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">'+months[0]+(months.length>1?' - '+months[months.length-1]:'')+' - '+duration+' month'+(duration>1?'s':'')+' plan</div></div>';
+  html+='<div style="padding:16px;overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;min-width:500px">';
+  html+='<tr style="background:var(--color-background-secondary)"><th style="padding:8px 12px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-align:left">Deliverable</th>';
+  months.forEach(function(m){html+='<th style="padding:8px 12px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-align:center">'+m+'</th>';});
+  html+='</tr>';
+  planDeliverables.forEach(function(d,di){
+    html+='<tr style="border-bottom:0.5px solid var(--color-border-tertiary)"><td style="padding:10px 12px;font-size:12px;font-weight:500">'+d.name+(d.qty>1?' x'+d.qty:'')+'</td>';
+    months.forEach(function(_,mi){
+      var cell;
+      if(d.cadence==='monthly')cell='<span style="font-size:11px;background:var(--color-background-success);color:var(--color-text-success);padding:2px 8px;border-radius:99px">Active</span>';
+      else if(mi===Math.min(di,months.length-1))cell='<span style="font-size:11px;background:#E1F5EE;color:#085041;padding:2px 8px;border-radius:99px">Launch</span>';
+      else cell='<span style="color:var(--color-text-tertiary);font-size:11px">-</span>';
+      html+='<td style="padding:10px 12px;text-align:center">'+cell+'</td>';
+    });
+    html+='</tr>';
+  });
+  html+='</table></div></div>';
+
+  var out=document.getElementById('mp-output');
+  out.style.display='block';
+  out.innerHTML=html;
+  out.scrollIntoView({behavior:'smooth'});
+}
+
+function statCard(label,val,sub,valColor){
+  return '<div>'
+    +'<div style="font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px">'+label+'</div>'
+    +'<div style="font-size:22px;font-weight:500;color:'+(valColor||'var(--color-text-primary)')+'">'+val+'</div>'
+    +'<div style="font-size:11px;color:var(--color-text-tertiary);margin-top:2px">'+sub+'</div>'
+    +'</div>';
+}
+
+function th(label,align){
+  return '<th style="padding:8px 14px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;text-align:'+align+'">'+label+'</th>';
+}
+
+</script>
+</body>
+</html>
