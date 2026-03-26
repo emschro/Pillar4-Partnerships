@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>Pillar4 Partnership Offerings & Rates</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,6 +37,15 @@
   }
 }
 body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: var(--color-background-tertiary); color: var(--color-text-primary); padding: 32px 24px; min-height: 100vh; }
+@media (max-width: 600px) {
+  body { padding: 16px 12px; }
+  .summary-grid { grid-template-columns: 1fr !important; }
+  .preset-grid { grid-template-columns: 1fr !important; }
+  .goal-grid { grid-template-columns: 1fr !important; }
+  .rc-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tab-btn { font-size: 12px; padding: 8px 12px; }
+  .page-header h1 { font-size: 18px; }
+}
 .page-header { margin-bottom: 24px; }
 .page-header h1 { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
 .page-header p { font-size: 13px; color: var(--color-text-secondary); }
@@ -63,7 +72,7 @@ button:hover { background: var(--color-background-secondary); }
 .rc-table tr:hover td { background: var(--color-background-secondary); }
 .rc-table tr.hidden-row { display: none; }
 .del-name { font-weight: 500; font-size: 13px; }
-.del-desc { font-size: 11px; color: var(--color-text-secondary); margin-top: 3px; line-height: 1.5; }
+.del-desc { font-size: 13px; color: var(--color-text-secondary); margin-top: 3px; line-height: 1.5; }
 .sub-note { font-size: 10px; color: var(--color-text-tertiary); margin-top: 2px; }
 .price-cell { text-align: right; font-weight: 500; white-space: nowrap; font-size: 13px; }
 .divider-col { border-left: 0.5px solid var(--color-border-tertiary); }
@@ -148,6 +157,7 @@ button:hover { background: var(--color-background-secondary); }
 
 <div class="tab-bar">
   <button class="tab-btn active" id="tabbtn-rc" onclick="switchTab('rc',this)">Rate card</button>
+  <button class="tab-btn" id="tabbtn-tiers" onclick="switchTab('tiers',this)">Recommended bundles</button>
   <button class="tab-btn" id="tabbtn-bb" onclick="switchTab('bb',this)">Bundle builder</button>
   <button class="tab-btn" id="tabbtn-mp" onclick="switchTab('mp',this)">Media plan</button>
   <button class="tab-btn" id="tabbtn-io" onclick="switchTab('io',this)">IO generator</button>
@@ -192,16 +202,29 @@ button:hover { background: var(--color-background-secondary); }
 </div>
 
 <!-- ═══ TAB 2: BUNDLE BUILDER ═══ -->
-<div id="tab-bb" class="tab-panel">
+<!-- ═══ TAB 2: PARTNERSHIP TIERS ═══ -->
+<div id="tab-tiers" class="tab-panel">
+  <div class="section-label" style="margin-bottom:4px">Recommended bundles</div>
+  <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:20px;line-height:1.6">Pre-built packages for different stages of partnership. Select a tier below to generate a media plan or IO.</p>
 
-  <div class="section-label" style="margin-bottom:4px">Partnership tiers</div>
-  <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:20px;line-height:1.6">Pre-built packages designed for different stages of partnership. All tiers include a commission on qualifying revenue.</p>
   <div class="preset-grid" id="preset-grid"></div>
 
-  <hr class="sep">
+  <div id="tier-selected-bar" style="display:none;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 18px;margin-top:4px;display:none;align-items:center;gap:12px;flex-wrap:wrap">
+    <div style="flex:1">
+      <div style="font-size:13px;font-weight:500" id="tier-selected-name">No tier selected</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px" id="tier-selected-detail"></div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button onclick="goToMediaPlan('tiers')" style="font-size:11px;padding:5px 12px">Build media plan →</button>
+      <button onclick="goToIO('tiers')" style="font-size:11px;padding:5px 12px">Generate IO →</button>
+    </div>
+  </div>
+</div>
 
-  <div class="section-label" style="margin-bottom:4px">Custom bundle builder</div>
-  <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:20px;line-height:1.6">Select a property, pick goals, and set a budget — we'll recommend the right mix with bundle pricing applied.</p>
+<!-- ═══ TAB 3: CUSTOM BUNDLE ═══ -->
+<div id="tab-bb" class="tab-panel">
+  <div class="section-label" style="margin-bottom:4px">Bundle builder builder</div>
+  <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:20px;line-height:1.6">Select properties, pick goals, and set a budget — we’ll recommend the right mix with bundle pricing applied.</p>
 
   <div class="section-label">Properties <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:11px">(pick all that apply)</span></div>
   <div class="site-chips" id="bundle-chips"></div>
@@ -233,40 +256,52 @@ button:hover { background: var(--color-background-secondary); }
 
 <!-- ═══ TAB 3: MEDIA PLAN ═══ -->
 <div id="tab-mp" class="tab-panel">
-  <div class="section-label" style="margin-bottom:4px">Media plan builder</div>
-  <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:20px;line-height:1.6">Upload or paste your page-level traffic data to generate a media plan with placement recommendations, estimated reach, timing, and budget allocation.</p>
+  <div class="section-label" style="margin-bottom:4px">Media plan</div>
+  <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:20px;line-height:1.6">Upload a finished media plan for a full summary, start from raw traffic data and let us build recommendations, or do both.</p>
 
   <div id="mp-source-notice" style="display:none;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px 16px;margin-bottom:16px;font-size:13px;color:var(--color-text-secondary)"></div>
 
+  <!-- Mode selector -->
+  <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+    <button id="mode-btn-full" onclick="setMPMode('full')" style="font-size:12px;padding:7px 16px;background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)">Upload finished plan</button>
+    <button id="mode-btn-build" onclick="setMPMode('build')" style="font-size:12px;padding:7px 16px">Build from data</button>
+    <button id="mode-btn-mix" onclick="setMPMode('mix')" style="font-size:12px;padding:7px 16px">Mix — upload + add</button>
+  </div>
+
+  <!-- Shared upload area -->
   <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:16px">
-    <div style="padding:16px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)">
-      <div style="font-size:13px;font-weight:500;margin-bottom:4px">Step 1 — Add your traffic data</div>
-      <div style="font-size:11px;color:var(--color-text-secondary)">Paste from a spreadsheet or upload a CSV. Expected columns: URL, monthly sessions or pageviews, and optionally impressions. Column names are auto-detected.</div>
+    <div style="padding:14px 16px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)">
+      <div style="font-size:13px;font-weight:500" id="mp-upload-label">Step 1 — Upload or paste your media plan</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);margin-top:3px" id="mp-upload-hint">Paste or upload a CSV/spreadsheet. Columns auto-detected — works with deliverable type, content name, go-live month, positions, click volume, products, and blockers.</div>
     </div>
     <div style="padding:16px">
       <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap">
         <button onclick="document.getElementById('mp-csv-input').click()" style="font-size:12px;padding:6px 12px">Upload CSV</button>
         <input type="file" id="mp-csv-input" accept=".csv" style="display:none" onchange="handleCSV(this)">
-        <button onclick="togglePaste()" style="font-size:12px;padding:6px 12px" id="paste-btn">Paste data</button>
+        <button onclick="togglePaste()" style="font-size:12px;padding:6px 12px">Paste data</button>
         <button onclick="loadSampleData()" style="font-size:12px;padding:6px 12px;color:var(--color-text-tertiary)">Load sample</button>
       </div>
       <div id="paste-area" style="display:none">
-        <textarea id="paste-input" placeholder="Paste rows here. First row can be headers. Tab or comma separated.&#10;Example:&#10;URL&#9;Sessions&#9;Impressions&#10;/best-mattresses&#9;45000&#9;120000" style="width:100%;height:140px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:12px;padding:10px;font-family:monospace;resize:vertical"></textarea>
-        <button onclick="parsePaste()" style="margin-top:8px;font-size:12px;padding:6px 14px;background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)">Parse data →</button>
+        <textarea id="paste-input" placeholder="Paste from spreadsheet — tab or comma separated. First row should be headers." style="width:100%;height:140px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:12px;padding:10px;font-family:monospace;resize:vertical"></textarea>
+        <button onclick="parsePaste()" style="margin-top:8px;font-size:12px;padding:6px 14px;background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)">Parse →</button>
       </div>
       <div id="mp-data-preview" style="display:none">
         <div style="font-size:11px;color:var(--color-text-success);margin-bottom:8px" id="mp-parse-status"></div>
-        <div style="overflow-x:auto;max-height:200px;overflow-y:auto">
+        <div style="overflow-x:auto;max-height:220px;overflow-y:auto">
           <table id="mp-preview-table" style="width:100%;border-collapse:collapse;font-size:12px"></table>
         </div>
-        <button onclick="clearMPData()" style="margin-top:8px;font-size:11px;padding:4px 10px;color:var(--color-text-tertiary)">Clear and re-upload</button>
+        <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+          <button onclick="clearMPData()" style="font-size:11px;padding:4px 10px;color:var(--color-text-tertiary)">Clear and re-upload</button>
+          <button id="mp-generate-btn" onclick="runMediaPlan()" style="font-size:12px;padding:6px 14px;background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)">Generate plan →</button>
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- Build-from-data config (only shown in build/mix modes) -->
   <div id="mp-config" style="display:none;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:16px">
-    <div style="padding:16px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)">
-      <div style="font-size:13px;font-weight:500;margin-bottom:4px">Step 2 — Configure your plan</div>
+    <div style="padding:14px 16px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)">
+      <div style="font-size:13px;font-weight:500">Campaign settings</div>
     </div>
     <div style="padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
       <div>
@@ -274,31 +309,9 @@ button:hover { background: var(--color-background-secondary); }
         <input type="month" id="mp-start-month" style="width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;padding:7px 10px;font-family:inherit">
       </div>
       <div>
-        <div class="section-label" style="margin-bottom:6px">Campaign duration</div>
-        <select id="mp-duration" style="width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;padding:7px 10px;font-family:inherit">
-          <option value="1">1 month</option>
-          <option value="2">2 months</option>
-          <option value="3" selected>3 months</option>
-          <option value="6">6 months</option>
-          <option value="12">12 months</option>
-        </select>
-      </div>
-      <div>
         <div class="section-label" style="margin-bottom:6px">Total budget (optional)</div>
         <input type="number" id="mp-budget" placeholder="e.g. 50000" style="width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;padding:7px 10px;font-family:inherit">
       </div>
-      <div>
-        <div class="section-label" style="margin-bottom:6px">Max placements to recommend</div>
-        <select id="mp-max-placements" style="width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;padding:7px 10px;font-family:inherit">
-          <option value="3">Top 3</option>
-          <option value="5" selected>Top 5</option>
-          <option value="10">Top 10</option>
-          <option value="999">All pages</option>
-        </select>
-      </div>
-    </div>
-    <div style="padding:0 16px 16px">
-      <button onclick="generateMediaPlan()" style="font-size:13px;padding:8px 18px;background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)">Generate media plan →</button>
     </div>
   </div>
 
@@ -348,8 +361,8 @@ const DELIVERABLES=[
     desc:'Permanent feed content with lasting discoverability via hashtags and Explore.',
     goals:['brand_awareness','sales_growth'],
     fees:{fortune:null,slp:750,mc:750,mn:750,ggr:750,barbend:null,ncoa:null,aarp:null}},
-  {id:'youtube',name:'YouTube video',cadence:'once',cadenceLabel:'Flat fee',hasVideo:true,isReview:false,
-    desc:'4–7 min dedicated product review on YouTube, cross-posted to social. High purchase intent, SEO-indexed.',
+  {id:'youtube',name:'YouTube video',cadence:'once',cadenceLabel:'Flat fee',hasVideo:true,isReview:false,note:'+ free TikTok post & Instagram story',
+    desc:'4–7 min dedicated product review on YouTube, cross-posted to social. High purchase intent, SEO-indexed. Includes a free TikTok post and Instagram story.',
     goals:['ai_visibility','sales_growth','brand_awareness'],
     fees:{fortune:null,slp:10000,mc:10000,mn:10000,ggr:10000,barbend:null,ncoa:10000,aarp:10000}},
   {id:'whitelist',name:'Meta whitelisting',cadence:'monthly',cadenceLabel:'Per month',hasVideo:false,isReview:false,
@@ -512,6 +525,11 @@ function recalc(){
     if(noSite){sEl.innerHTML='<span style="color:var(--color-text-tertiary);font-size:11px">Select a site</span>';return;}
     const sub=getSub(d);if(sub===null){sEl.innerHTML='—';return;}
     const lt=sub*qty;sEl.textContent=fmt(lt);items.push({d,qty,lineTotal:lt});
+    // YouTube includes free TikTok + IG story - track for breakdown display
+    if(d.id==='youtube'){
+      items.push({d:{id:'tiktok_free',name:'TikTok post',cadence:'once',cadenceLabel:'Flat fee',fees:{}},qty:qty,lineTotal:0,isFreeBonus:true});
+      items.push({d:{id:'ig_story_free',name:'Instagram story',cadence:'once',cadenceLabel:'Flat fee',fees:{}},qty:qty,lineTotal:0,isFreeBonus:true});
+    }
     if(d.cadence==='once'){oT+=lt;oC++;}else{mT+=lt;mC++;}
   });
 
@@ -618,9 +636,11 @@ function renderSummaryBreakdown(items,oF,mF,sav,disc,cnt){
   el.innerHTML=html;
 }
 
+var selectedTier = null;
+
 function renderPresetTiers(){
   const grid=document.getElementById('preset-grid');
-  PRESET_TIERS.forEach(t=>{
+  PRESET_TIERS.forEach((t,ti)=>{
     const rows=t.items.map(item=>`
       <div class="preset-item">
         <span class="preset-item-name">${item.name}</span>
@@ -632,7 +652,7 @@ function renderPresetTiers(){
     const priceColor=t.dark?'#e8e6de':'var(--color-text-primary)';
     const psubColor=t.dark?'#6a6862':'var(--color-text-tertiary)';
     const hdrBorder=t.dark?'border-bottom:0.5px solid rgba(255,255,255,0.08)':'border-bottom:0.5px solid var(--color-border-tertiary)';
-    const card=document.createElement('div');card.className='preset-card';
+    const card=document.createElement('div');card.className='preset-card';card.id='preset-card-'+ti;
     card.innerHTML=`
       <div class="preset-header${t.dark?' dark':''}" style="background:${hdrBg};${hdrBorder}">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
@@ -647,9 +667,62 @@ function renderPresetTiers(){
       <div class="preset-body">
         ${rows}
         <div class="preset-footer">${t.footer}</div>
+      </div>
+      <div style="padding:12px 16px;border-top:0.5px solid var(--color-border-tertiary);display:flex;gap:8px;align-items:center">
+        <button id="select-btn-${ti}" onclick="selectTier(${ti})" style="font-size:12px;padding:5px 14px">Select this tier</button>
+        <span id="select-check-${ti}" style="display:none;font-size:11px;color:var(--color-text-success);font-weight:500">✓ Selected</span>
       </div>`;
     grid.appendChild(card);
   });
+}
+
+function selectTier(ti) {
+  selectedTier = PRESET_TIERS[ti];
+  // Update all cards
+  PRESET_TIERS.forEach((_,i) => {
+    var btn = document.getElementById('select-btn-'+i);
+    var chk = document.getElementById('select-check-'+i);
+    var card = document.getElementById('preset-card-'+i);
+    if (!btn||!chk||!card) return;
+    if (i === ti) {
+      btn.style.background = 'var(--color-text-primary)';
+      btn.style.color = 'var(--color-background-primary)';
+      btn.style.borderColor = 'var(--color-text-primary)';
+      btn.textContent = 'Selected';
+      chk.style.display = 'inline';
+      card.style.outline = '1.5px solid var(--color-text-primary)';
+      card.style.borderRadius = 'var(--border-radius-lg)';
+    } else {
+      btn.style.background = '';
+      btn.style.color = '';
+      btn.style.borderColor = '';
+      btn.textContent = 'Select this tier';
+      chk.style.display = 'none';
+      card.style.outline = '';
+    }
+  });
+  // Show action bar
+  var bar = document.getElementById('tier-selected-bar');
+  if (bar) {
+    bar.style.display = 'flex';
+    var nameEl = document.getElementById('tier-selected-name');
+    var detailEl = document.getElementById('tier-selected-detail');
+    if (nameEl) nameEl.textContent = selectedTier.label + ' — ' + selectedTier.name + ' · ' + selectedTier.pricing;
+    if (detailEl) detailEl.textContent = selectedTier.pricingSub + ' · ' + selectedTier.items.length + ' deliverables included';
+  }
+}
+
+function getTiersContext() {
+  if (!selectedTier) return null;
+  return {
+    source: 'Recommended bundles',
+    sites: [],
+    items: selectedTier.items.map(function(i){ return {name:i.name, bundlePrice:i.detail, cadence:'once'}; }),
+    summary: selectedTier.label + ' — ' + selectedTier.name + ' · ' + selectedTier.pricing,
+    totalStr: selectedTier.pricing + ' + commission',
+    hasVideo: selectedTier.items.some(function(i){ return /youtube/i.test(i.name); }),
+    hasReview: selectedTier.items.some(function(i){ return /review/i.test(i.name); })
+  };
 }
 
 function initBundleChips(){
@@ -760,7 +833,7 @@ function buildBundle(){
     <td class="amt" style="color:var(--color-text-success)">${fmt(Math.round(d.fee*(1-disc)))}</td>
   </tr>`).join('');
 
-  document.getElementById('bundle-title').textContent=`Custom bundle \u2014 ${siteNames}`;
+  document.getElementById('bundle-title').textContent=`Bundle builder \u2014 ${siteNames}`;
   document.getElementById('bundle-sub').textContent=`Goals: ${goalNames.join(', ')} \xb7 ${countNote}`;
   document.getElementById('bundle-price').textContent=pts.join(' \xb7 ');
   document.getElementById('bundle-price-sub').textContent=disc>0?`Saving ${fmt(sav)} with ${Math.round(disc*100)}% bundle discount`:'';
@@ -775,11 +848,13 @@ function buildBundle(){
   if(disc>0)noteLines.push(`${Math.round(disc*100)}% bundle discount applied \u2014 saving ${fmt(sav)}.`);
   if(moCount>0)noteLines.push('Monthly items require a 3-month minimum commitment.');
   if(budgetNote)noteLines.push(budgetNote);
+  var hasYT = sel.some(function(d){return /youtube/i.test(d.name);});
+  if(hasYT) noteLines.push('YouTube video includes a complimentary TikTok post and Instagram story at no additional cost.');
   noteLines.push('All content maintains editorial integrity. Commission on qualifying revenue applies in addition to fees shown.');
   document.getElementById('bundle-note').innerHTML=noteLines.map(l=>`<div style="margin-bottom:4px">${l}</div>`).join('');
 }
 
-initChips();buildTable();initBundleChips();initGoalCards();renderPresetTiers();
+initChips();buildTable();initBundleChips();initGoalCards();renderPresetTiers();setMPMode('full');
 
 // ── NAVIGATION ──
 function goToTab(id){
@@ -790,7 +865,7 @@ function goToTab(id){
 }
 
 function goToMediaPlan(sourceTab){
-  window._mpSource = sourceTab==='rc' ? getRCContext() : getBBContext();
+  window._mpSource = sourceTab==='rc' ? getRCContext() : sourceTab==='tiers' ? getTiersContext() : getBBContext();
   var notice = document.getElementById('mp-source-notice');
   if(window._mpSource && window._mpSource.summary){
     notice.style.display='block';
@@ -803,7 +878,7 @@ function goToMediaPlan(sourceTab){
 }
 
 function goToIO(sourceTab){
-  window._ioSource = sourceTab==='rc' ? getRCContext() : getBBContext();
+  window._ioSource = sourceTab==='rc' ? getRCContext() : sourceTab==='tiers' ? getTiersContext() : getBBContext();
   renderIOForm(window._ioSource, sourceTab);
   goToTab('io');
   window.scrollTo(0,0);
@@ -877,7 +952,7 @@ function renderIOForm(ctx, sourceTab){
   if(ctx.hasVideo){
     html+='<div style="border-top:0.5px solid var(--color-border-tertiary);padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:0">';
     html+=ioField('Paid advertising rights','io-paid-ads','select','',['No \u2014 organic use only','Yes \u2014 included in this agreement','Yes \u2014 requires a separate written agreement']);
-    html+=ioField('Revision rounds included','io-revisions','select','',['1 round','2 rounds','3 rounds']);
+    html+=ioField('Revision rounds included','io-revisions','select','',['0 rounds','1 round','2 rounds','3 rounds']);
     html+='</div>';
   }
   if(ctx.hasReview){
@@ -934,10 +1009,17 @@ function submitIOForm(){
   var sites=(ctx.sites||[]).join(', ');
   var delivLines='';
   if(ctx.items&&ctx.items.length){
-    delivLines=ctx.items.map(function(i){
-      if(i.lineTotal!=null) return (i.name||'')+' x'+(i.qty||1)+' - '+fmt(i.lineTotal);
-      return (i.name||'')+' - '+(i.bundlePrice||'');
-    }).join('\n');
+    var ioLines = [];
+    ctx.items.forEach(function(i){
+      if(i.isFreeBonus) return;
+      var line = i.lineTotal!=null ? (i.name||'')+' x'+(i.qty||1)+' - '+fmt(i.lineTotal) : (i.name||'')+' - '+(i.bundlePrice||'');
+      ioLines.push(line);
+      if(/youtube/i.test(i.name)){
+        ioLines.push('  TikTok post - Complimentary (included with YouTube)');
+        ioLines.push('  Instagram story - Complimentary (included with YouTube)');
+      }
+    });
+    delivLines = ioLines.join('\n');
   }
   var sep='\n'+'-'.repeat(40)+'\n';
   var io='PILLAR4 MEDIA - PARTNERSHIP INSERTION ORDER\n';
@@ -986,7 +1068,7 @@ function submitIOForm(){
     '<div style="font-size:13px;font-weight:500">IO draft - '+partner+'</div>'+
     '<button onclick="copyIO()" style="font-size:12px;padding:5px 12px">Copy to clipboard</button>'+
     '</div>'+
-    '<pre id="io-text" style="padding:20px;font-size:12px;line-height:1.7;white-space:pre-wrap;color:var(--color-text-primary)">'+io+'</pre>'+
+    '<pre id="io-text" style="padding:20px;font-size:12px;line-height:1.7;white-space:pre-wrap;color:var(--color-text-primary);font-family:Arial,sans-serif">'+io+'</pre>'+
     '</div>';
   out.scrollIntoView({behavior:'smooth'});
 }
@@ -1000,201 +1082,562 @@ function copyIO(){
 }
 
 // ── MEDIA PLAN ──
-var mpRows=[];
 
-function togglePaste(){
-  var a=document.getElementById('paste-area');
-  a.style.display=a.style.display==='none'?'block':'none';
+// ── MEDIA PLAN STATE ──
+var mpRows = [];
+var mpFullRows = [];   // raw parsed rows when uploading a finished plan
+var mpMode = 'full';   // 'full' | 'build' | 'mix'
+
+// ── MODE SWITCHER ──
+function setMPMode(mode) {
+  mpMode = mode;
+  var btns = {full:'mode-btn-full', build:'mode-btn-build', mix:'mode-btn-mix'};
+  Object.keys(btns).forEach(function(k) {
+    var el = document.getElementById(btns[k]);
+    if (!el) return;
+    el.style.background = k === mode ? 'var(--color-text-primary)' : '';
+    el.style.color = k === mode ? 'var(--color-background-primary)' : '';
+    el.style.borderColor = k === mode ? 'var(--color-text-primary)' : '';
+  });
+  var lbl = document.getElementById('mp-upload-label');
+  var hint = document.getElementById('mp-upload-hint');
+  var cfg = document.getElementById('mp-config');
+  if (mode === 'full') {
+    if (lbl) lbl.textContent = 'Step 1 — Upload or paste your finished media plan';
+    if (hint) hint.textContent = 'Paste or upload a CSV with columns like: Deliverable Type, Content Name, Target Go-Live, Current Position, New Position, Inc. Click Volume, Product(s), Blocker.';
+    if (cfg) cfg.style.display = 'none';
+  } else if (mode === 'build') {
+    if (lbl) lbl.textContent = 'Step 1 — Upload or paste your traffic / keyword data';
+    if (hint) hint.textContent = 'Paste a list of content titles or URLs with traffic or click volume. We\'ll generate placement recommendations from it.';
+    if (cfg) cfg.style.display = 'block';
+  } else {
+    if (lbl) lbl.textContent = 'Step 1 — Upload your existing plan (we\'ll let you add or swap deliverables after)';
+    if (hint) hint.textContent = 'Upload your current plan. After parsing, you\'ll be able to manually add or swap deliverables row by row.';
+    if (cfg) cfg.style.display = 'none';
+  }
 }
 
-function handleCSV(input){
-  var file=input.files[0];if(!file)return;
-  var reader=new FileReader();
-  reader.onload=function(e){parseRawData(e.target.result,',');};
+// ── UPLOAD / PASTE ──
+function togglePaste() {
+  var a = document.getElementById('paste-area');
+  a.style.display = a.style.display === 'none' ? 'block' : 'none';
+}
+
+function handleCSV(input) {
+  var file = input.files[0]; if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) { parseRawData(e.target.result, ','); };
   reader.readAsText(file);
 }
 
-function parsePaste(){
-  var raw=document.getElementById('paste-input')?document.getElementById('paste-input').value:'';
-  var delim=raw.includes('\t')?'\t':',';
-  parseRawData(raw,delim);
+function parsePaste() {
+  var raw = document.getElementById('paste-input') ? document.getElementById('paste-input').value : '';
+  var delim = raw.includes('\t') ? '\t' : ',';
+  parseRawData(raw, delim);
 }
 
-function loadSampleData(){
-  var rows=[
-    'URL\tSessions\tImpressions',
-    '/best-mattresses-for-back-pain\t82000\t210000',
-    '/best-mattress\t145000\t380000',
-    '/purple-mattress-review\t34000\t88000',
-    '/saatva-mattress-review\t29000\t72000',
-    '/best-mattress-for-side-sleepers\t61000\t155000',
-    '/casper-review\t22000\t54000',
-    '/best-mattresses-2024\t98000\t245000'
+function loadSampleData() {
+  var rows = [
+    'Deliverable Type\tContent Name\tTarget Go-Live\tCurrent Position\tNew Position\tInc. Click Volume\tProduct(s)\tBlocker',
+    'Long-form review\tBest Treadmills\tJune\tNot live\t1, 4\t2500\tNordicTrack Commercial 1750\tNordicTrack Commercial 1750',
+    'Long-form review\tBest Ellipticals\tJune\tNot live\t2\t400\tNordicTrack X16 Elliptical\tNordicTrack X16 Elliptical',
+    'Optimization\tGGR Best Treadmills\tApril\t1,7,8\t1,4,5\t1002\tNordicTrack Commercial 1750, NordicTrack X24\t',
+    'Optimization\tGGR Best Ellipticals\tApril\t6\t1,2\t818\tNordicTrack X16 Elliptical\t',
+    'Youtube video\tGGRE NordicTrack X16 Elliptical Review\tMay\tNot live\tN/A\t150\tNordicTrack X16 Elliptical\t',
+    'Featured Placement\tGGR Fitness Most Wanted 2026\tApril\tNot live\tTop 4\t100\tNordicTrack\t'
   ];
-  parseRawData(rows.join('\n'),'\t');
+  parseRawData(rows.join('\n'), '\t');
 }
 
-function parseRawData(raw,delim){
-  var lines=raw.trim().split('\n').filter(function(l){return l.trim();});
-  if(lines.length<2){alert('Need at least a header row and one data row.');return;}
-  var headers=lines[0].split(delim).map(function(h){return h.trim().toLowerCase().replace(/['"]/g,'');});
-  var urlIdx=headers.findIndex(function(h){return /url|page|path|slug/.test(h);});
-  var sessIdx=headers.findIndex(function(h){return /session|visit|traffic|click/.test(h);});
-  var pvIdx=headers.findIndex(function(h){return /pageview|view|pv/.test(h);});
-  var impIdx=headers.findIndex(function(h){return /impress|search|organic/.test(h);});
-  var trafficIdx=sessIdx>=0?sessIdx:pvIdx>=0?pvIdx:-1;
-  if(urlIdx<0||trafficIdx<0){alert('Could not detect URL and traffic columns. Headers should include words like URL, Sessions or Pageviews.');return;}
-  mpRows=lines.slice(1).map(function(line){
-    var cells=line.split(delim).map(function(c){return c.trim().replace(/['"]/g,'');});
-    return{url:cells[urlIdx]||'',sessions:parseFloat(cells[trafficIdx])||0,impressions:impIdx>=0?parseFloat(cells[impIdx])||0:0};
-  }).filter(function(r){return r.url&&r.sessions>0;}).sort(function(a,b){return b.sessions-a.sessions;});
+// ── SMART COLUMN DETECTION ──
+function parseRawData(raw, delim) {
+  var lines = raw.trim().split('\n').filter(function(l) { return l.trim(); });
+  if (lines.length < 2) { alert('Need at least a header row and one data row.'); return; }
+
+  var allRows = lines.map(function(l) {
+    return l.split(delim).map(function(c) { return c.trim().replace(/^["']|["']$/g, ''); });
+  });
+  var numCols = allRows[0].length;
+
+  // Score columns
+  function colData(c) {
+    return allRows.slice(1).map(function(r) { return (r[c] || '').trim(); }).filter(Boolean);
+  }
+  function numericRatio(vals) {
+    var n = vals.filter(function(v) { return !isNaN(parseFloat(v.replace(/,/g,''))); }).length;
+    return vals.length ? n / vals.length : 0;
+  }
+
+  var colScores = [];
+  for (var c = 0; c < numCols; c++) {
+    var hdr = (allRows[0][c] || '').toLowerCase();
+    var vals = colData(c);
+    var nr = numericRatio(vals);
+    var avgLen = vals.reduce(function(s,v){return s+v.length;},0)/(vals.length||1);
+    var avgNum = vals.map(function(v){return parseFloat(v.replace(/,/g,''));}).filter(function(n){return !isNaN(n);}).reduce(function(a,b,_,arr){return a+b/arr.length;},0);
+
+    colScores.push({
+      idx: c,
+      hdr: hdr,
+      vals: vals,
+      nr: nr,
+      avgLen: avgLen,
+      avgNum: avgNum,
+      delivType:  (/deliverable|type|format|kind/.test(hdr) ? 5 : 0) + (nr < 0.1 && avgLen < 30 ? 2 : 0),
+      contentName:(/content|title|name|page|url|path|article|post|slug|topic|keyword/.test(hdr) ? 5 : 0) + (nr < 0.2 && avgLen > 8 ? 3 : 0),
+      goLive:     (/go.live|launch|month|date|timing|target/.test(hdr) ? 5 : 0) + (nr < 0.3 && avgLen < 12 ? 1 : 0),
+      curPos:     (/current|cur.pos|existing|before|from/.test(hdr) ? 5 : 0),
+      newPos:     (/new.pos|target.pos|after|to\b|goal/.test(hdr) ? 5 : 0),
+      traffic:    (/inc.*click|incremental|session|traffic|visit|pageview|click.vol|volume|pv\b/.test(hdr) ? 5 : 0) + (nr > 0.7 && avgNum > 10 && avgNum < 50000000 ? 3 : 0),
+      products:   (/product|brand|item|feature|sku/.test(hdr) ? 5 : 0) + (nr < 0.1 && avgLen > 5 ? 1 : 0),
+      blocker:    (/block|needed|missing|still.need|pending|require/.test(hdr) ? 5 : 0)
+    });
+  }
+
+  function bestCol(field, exclude) {
+    var best = -1, bestScore = -1;
+    colScores.forEach(function(cs) {
+      if (exclude.indexOf(cs.idx) >= 0) return;
+      if (cs[field] > bestScore) { bestScore = cs[field]; best = cs.idx; }
+    });
+    return bestScore > 0 ? best : -1;
+  }
+
+  var used = [];
+  var delivTypeIdx  = bestCol('delivType',  used); if (delivTypeIdx >= 0) used.push(delivTypeIdx);
+  var contentIdx    = bestCol('contentName', used); if (contentIdx >= 0) used.push(contentIdx);
+  var goLiveIdx     = bestCol('goLive',      used); if (goLiveIdx >= 0) used.push(goLiveIdx);
+  var curPosIdx     = bestCol('curPos',      used); if (curPosIdx >= 0) used.push(curPosIdx);
+  var newPosIdx     = bestCol('newPos',      used); if (newPosIdx >= 0) used.push(newPosIdx);
+  var trafficIdx    = bestCol('traffic',     used); if (trafficIdx >= 0) used.push(trafficIdx);
+  var productsIdx   = bestCol('products',    used); if (productsIdx >= 0) used.push(productsIdx);
+  var blockerIdx    = bestCol('blocker',     used);
+
+  if (contentIdx < 0 && trafficIdx < 0) {
+    alert('Could not detect content name or traffic columns. Make sure your data has at least a content/URL column.');
+    return;
+  }
+
+  // Parse all rows
+  mpFullRows = allRows.slice(1).map(function(row) {
+    return {
+      delivType:  delivTypeIdx >= 0 ? (row[delivTypeIdx] || '') : '',
+      content:    contentIdx >= 0   ? (row[contentIdx] || '')   : '',
+      goLive:     goLiveIdx >= 0    ? (row[goLiveIdx] || '')    : '',
+      curPos:     curPosIdx >= 0    ? (row[curPosIdx] || '')    : '',
+      newPos:     newPosIdx >= 0    ? (row[newPosIdx] || '')    : '',
+      traffic:    trafficIdx >= 0   ? parseFloat((row[trafficIdx]||'').replace(/,/g,''))||0 : 0,
+      products:   productsIdx >= 0  ? (row[productsIdx] || '')  : '',
+      blocker:    blockerIdx >= 0   ? (row[blockerIdx] || '')   : ''
+    };
+  }).filter(function(r) { return r.content; });
+
+  // Also populate mpRows for backward compat (build mode)
+  mpRows = mpFullRows.map(function(r) {
+    return { url: r.content, sessions: r.traffic, impressions: 0 };
+  }).filter(function(r) { return r.sessions > 0; }).sort(function(a,b){return b.sessions-a.sessions;});
+
+  window._mpDetected = {
+    delivType: delivTypeIdx >= 0 ? allRows[0][delivTypeIdx] : null,
+    content:   contentIdx >= 0   ? allRows[0][contentIdx]   : null,
+    traffic:   trafficIdx >= 0   ? allRows[0][trafficIdx]   : null,
+    goLive:    goLiveIdx >= 0    ? allRows[0][goLiveIdx]    : null,
+    products:  productsIdx >= 0  ? allRows[0][productsIdx]  : null,
+    blocker:   blockerIdx >= 0   ? allRows[0][blockerIdx]   : null
+  };
+
   showMPPreview();
 }
 
-function showMPPreview(){
-  document.getElementById('mp-data-preview').style.display='block';
-  document.getElementById('paste-area').style.display='none';
-  document.getElementById('mp-config').style.display='block';
-  document.getElementById('mp-parse-status').textContent=mpRows.length+' pages loaded, sorted by traffic';
-  var hasImp=mpRows.length>0&&mpRows[0].impressions>0;
-  var topRows=mpRows.slice(0,5);
-  var thead='<tr style="background:var(--color-background-secondary)">';
-  thead+='<th style="padding:6px 10px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-align:left">URL</th>';
-  thead+='<th style="padding:6px 10px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-align:right">Sessions</th>';
-  if(hasImp) thead+='<th style="padding:6px 10px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-align:right">Impressions</th>';
-  thead+='</tr>';
-  var tbody=topRows.map(function(r){
-    return '<tr>'
-      +'<td style="padding:5px 10px;font-size:11px;border-bottom:0.5px solid var(--color-border-tertiary)">'+r.url+'</td>'
-      +'<td style="padding:5px 10px;font-size:11px;border-bottom:0.5px solid var(--color-border-tertiary);text-align:right">'+r.sessions.toLocaleString()+'</td>'
-      +(hasImp?'<td style="padding:5px 10px;font-size:11px;border-bottom:0.5px solid var(--color-border-tertiary);text-align:right">'+(r.impressions>0?r.impressions.toLocaleString():'—')+'</td>':'')
-      +'</tr>';
+function showMPPreview() {
+  document.getElementById('mp-data-preview').style.display = 'block';
+  document.getElementById('paste-area').style.display = 'none';
+
+  var det = window._mpDetected || {};
+  var detected = [];
+  if (det.delivType) detected.push('Type=' + det.delivType);
+  if (det.content)   detected.push('Content=' + det.content);
+  if (det.traffic)   detected.push('Traffic=' + det.traffic);
+  if (det.goLive)    detected.push('Go-Live=' + det.goLive);
+  if (det.products)  detected.push('Products=' + det.products);
+  if (det.blocker)   detected.push('Blocker=' + det.blocker);
+
+  document.getElementById('mp-parse-status').textContent =
+    mpFullRows.length + ' rows loaded' + (detected.length ? ' \u2014 detected: ' + detected.join(', ') : '');
+
+  // Preview table — show up to 5 rows with key columns
+  var hasDelivType = mpFullRows.some(function(r){return r.delivType;});
+  var hasGoLive    = mpFullRows.some(function(r){return r.goLive;});
+  var hasTraffic   = mpFullRows.some(function(r){return r.traffic>0;});
+  var hasProducts  = mpFullRows.some(function(r){return r.products;});
+  var topRows = mpFullRows.slice(0, 6);
+
+  var thead = '<tr style="background:var(--color-background-secondary)">';
+  if (hasDelivType) thead += '<th style="padding:5px 10px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-align:left">Type</th>';
+  thead += '<th style="padding:5px 10px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-align:left">Content</th>';
+  if (hasGoLive)   thead += '<th style="padding:5px 10px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-align:left">Go-Live</th>';
+  if (hasTraffic)  thead += '<th style="padding:5px 10px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-align:right">Inc. Clicks</th>';
+  if (hasProducts) thead += '<th style="padding:5px 10px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-align:left">Products</th>';
+  thead += '</tr>';
+
+  var tbody = topRows.map(function(r) {
+    var row = '<tr>';
+    if (hasDelivType) row += '<td style="padding:5px 10px;font-size:11px;border-bottom:0.5px solid var(--color-border-tertiary)">' + r.delivType + '</td>';
+    row += '<td style="padding:5px 10px;font-size:11px;border-bottom:0.5px solid var(--color-border-tertiary)">' + r.content + '</td>';
+    if (hasGoLive)   row += '<td style="padding:5px 10px;font-size:11px;border-bottom:0.5px solid var(--color-border-tertiary)">' + r.goLive + '</td>';
+    if (hasTraffic)  row += '<td style="padding:5px 10px;font-size:11px;border-bottom:0.5px solid var(--color-border-tertiary);text-align:right">' + (r.traffic > 0 ? r.traffic.toLocaleString() : '\u2014') + '</td>';
+    if (hasProducts) row += '<td style="padding:5px 10px;font-size:11px;border-bottom:0.5px solid var(--color-border-tertiary);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + r.products + '</td>';
+    row += '</tr>';
+    return row;
   }).join('');
-  var more=mpRows.length>5?'<tr><td colspan="3" style="padding:5px 10px;font-size:11px;color:var(--color-text-tertiary)">+ '+(mpRows.length-5)+' more pages</td></tr>':'';
-  document.getElementById('mp-preview-table').innerHTML=thead+tbody+more;
-  var d=new Date();d.setMonth(d.getMonth()+1);
-  var y=d.getFullYear(),mo=String(d.getMonth()+1).padStart(2,'0');
-  document.getElementById('mp-start-month').value=y+'-'+mo;
+
+  var more = mpFullRows.length > 6 ? '<tr><td colspan="6" style="padding:5px 10px;font-size:11px;color:var(--color-text-tertiary)">+ ' + (mpFullRows.length - 6) + ' more rows</td></tr>' : '';
+  document.getElementById('mp-preview-table').innerHTML = thead + tbody + more;
 }
 
-function clearMPData(){
-  mpRows=[];
-  ['mp-data-preview','mp-config','mp-output'].forEach(function(id){document.getElementById(id).style.display='none';});
-  document.getElementById('mp-csv-input').value='';
-}
-
-function generateMediaPlan(){
-  if(!mpRows.length){alert('Please upload or paste traffic data first.');return;}
-  var startMonth=document.getElementById('mp-start-month').value;
-  var duration=parseInt(document.getElementById('mp-duration').value)||3;
-  var budget=parseFloat(document.getElementById('mp-budget').value)||0;
-  var maxPlacements=parseInt(document.getElementById('mp-max-placements').value)||5;
-  var ctx=window._mpSource;
-  var planDeliverables=ctx&&ctx.items&&ctx.items.length
-    ?ctx.items.map(function(i){return{name:i.name,cadence:i.cadence||'once',qty:i.qty||1};})
-    :[{name:'Long-form review',cadence:'once',qty:1},{name:'Featured placement',cadence:'once',qty:1},{name:'YouTube video',cadence:'once',qty:1}];
-  var topPages=mpRows.slice(0,maxPlacements);
-  var totalSessions=topPages.reduce(function(s,r){return s+r.sessions;},0);
-  var totalImpressions=topPages.reduce(function(s,r){return s+r.impressions;},0);
-  var hasImpressions=totalImpressions>0;
-  var hasVideo=planDeliverables.some(function(d){return /youtube|video/i.test(d.name);});
-  var hasSocial=planDeliverables.some(function(d){return /tiktok|instagram|social/i.test(d.name);});
-  var ytEst=hasVideo?85000:0;
-  var socialEst=hasSocial?42000:0;
-  var totalReach=totalSessions+ytEst+socialEst;
-  var onceDelivs=planDeliverables.filter(function(d){return d.cadence==='once';});
-  var moDelivs=planDeliverables.filter(function(d){return d.cadence==='monthly';});
-  var placements=topPages.map(function(page,i){
-    var assigned=[];
-    if(i<onceDelivs.length)assigned.push(onceDelivs[i].name);
-    if(moDelivs.length)assigned.push(moDelivs[0].name);
-    return Object.assign({},page,{assigned:assigned,share:page.sessions/totalSessions});
+function clearMPData() {
+  mpRows = []; mpFullRows = [];
+  ['mp-data-preview','mp-config','mp-output'].forEach(function(id){
+    var el = document.getElementById(id); if (el) el.style.display = 'none';
   });
-  var months=[];
-  for(var i=0;i<duration;i++){
-    var md=new Date(startMonth+'-01');
-    md.setMonth(md.getMonth()+i);
-    months.push(md.toLocaleDateString('en-US',{month:'long',year:'numeric'}));
+  document.getElementById('mp-csv-input').value = '';
+}
+
+// ── RUN / DISPATCH ──
+function runMediaPlan() {
+  if (!mpFullRows.length) { alert('Please upload or paste data first.'); return; }
+  if (mpMode === 'full')  { renderFullPlan(); }
+  else if (mpMode === 'build') { generateMediaPlan(); }
+  else { renderMixPlan(); }
+}
+
+// ── FULL PLAN RENDERER ──
+function renderFullPlan() {
+  var rows = mpFullRows;
+  var budget = parseFloat(document.getElementById('mp-budget') ? document.getElementById('mp-budget').value : 0) || 0;
+
+  // ── Counts by deliverable type ──
+  var typeCounts = {};
+  rows.forEach(function(r) {
+    var t = r.delivType || 'Unknown';
+    typeCounts[t] = (typeCounts[t] || 0) + 1;
+  });
+
+  // ── Total click volume ──
+  var totalClicks = rows.reduce(function(s,r){return s+r.traffic;}, 0);
+
+  // ── Timeline by month ──
+  var monthMap = {};
+  rows.forEach(function(r) {
+    var m = r.goLive || 'TBD';
+    if (!monthMap[m]) monthMap[m] = [];
+    monthMap[m].push(r);
+  });
+  var monthOrder = ['January','February','March','April','May','June','July','August','September','October','November','December','TBD'];
+  var months = Object.keys(monthMap).sort(function(a,b){
+    var ai = monthOrder.indexOf(a), bi = monthOrder.indexOf(b);
+    return (ai<0?99:ai)-(bi<0?99:bi);
+  });
+
+  // ── Products by page ──
+  var productMap = {};
+  rows.forEach(function(r) {
+    if (!r.products) return;
+    r.products.split(',').forEach(function(p) {
+      var prod = p.trim();
+      if (!prod) return;
+      if (!productMap[prod]) productMap[prod] = [];
+      productMap[prod].push(r.content);
+    });
+  });
+
+  // ── Blockers ──
+  var blockers = rows.filter(function(r) { return r.blocker && r.blocker.trim(); });
+
+  // ── Build output HTML ──
+  var html = '';
+
+  // Summary stat cards
+  var freeCount = rows.filter(function(r){return /optimization/i.test(r.delivType);}).length;
+  var paidCount = rows.length - freeCount;
+  html += '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px">';
+  html += statCard('Total deliverables', rows.length, paidCount + ' paid \xb7 ' + freeCount + ' free', '');
+  html += statCard('Total inc. click volume', totalClicks.toLocaleString(), 'Across all placements', 'var(--color-text-success)');
+  html += statCard('Products featured', Object.keys(productMap).length, 'Across all content', '');
+  html += statCard('Blockers', blockers.length, blockers.length > 0 ? 'Items still needed' : 'None \u2014 all clear', blockers.length > 0 ? 'var(--color-text-info)' : '');
+  html += '</div>';
+
+  // Deliverable type breakdown
+  html += card('Deliverables by type', '', function() {
+    var inner = '<table style="width:100%;border-collapse:collapse;font-size:13px">';
+    inner += '<tr style="background:var(--color-background-secondary)">' + th2('Type','left') + th2('Count','right') + th2('Inc. click volume','right') + th2('','left') + '</tr>';
+    Object.keys(typeCounts).sort().forEach(function(t) {
+      var isFree = /optimization/i.test(t);
+      var typeClicks = rows.filter(function(r){return r.delivType===t;}).reduce(function(s,r){return s+r.traffic;},0);
+      var pct = totalClicks > 0 ? Math.round(typeClicks/totalClicks*100) : 0;
+      inner += '<tr style="border-bottom:0.5px solid var(--color-border-tertiary)">';
+      inner += '<td style="padding:9px 14px;font-size:13px;font-weight:500">' + t + (isFree?' <span style="font-size:10px;background:#E1F5EE;color:#085041;padding:1px 6px;border-radius:99px">Free</span>':'') + '</td>';
+      inner += '<td style="padding:9px 14px;text-align:right">' + typeCounts[t] + '</td>';
+      inner += '<td style="padding:9px 14px;text-align:right;color:var(--color-text-success);font-weight:500">' + typeClicks.toLocaleString() + '</td>';
+      inner += '<td style="padding:9px 14px;min-width:120px"><div style="background:var(--color-border-tertiary);border-radius:99px;height:5px;overflow:hidden"><div style="background:var(--color-text-success);height:5px;width:'+pct+'%"></div></div></td>';
+      inner += '</tr>';
+    });
+    inner += '</table>';
+    return inner;
+  });
+
+  // Calendar by month
+  html += card('Timeline \u2014 content calendar', months.map(function(m){return m+' ('+monthMap[m].length+')';}).join(' \xb7 '), function() {
+    var inner = '';
+    months.forEach(function(m) {
+      inner += '<div style="margin-bottom:14px">';
+      inner += '<div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;padding:0 14px">' + m + ' <span style="font-weight:400">(' + monthMap[m].length + ' deliverable' + (monthMap[m].length>1?'s':'') + ')</span></div>';
+      monthMap[m].forEach(function(r) {
+        var isFree = /optimization/i.test(r.delivType);
+        var hasBlocker = r.blocker && r.blocker.trim();
+        inner += '<div style="display:flex;align-items:baseline;gap:10px;padding:7px 14px;border-bottom:0.5px solid var(--color-border-tertiary)">';
+        if (r.delivType) inner += '<span style="font-size:10px;font-weight:500;color:var(--color-text-secondary);white-space:nowrap;min-width:90px">' + r.delivType + '</span>';
+        inner += '<span style="font-size:13px;flex:1">' + r.content + '</span>';
+        if (r.curPos && r.newPos) inner += '<span style="font-size:11px;color:var(--color-text-tertiary);white-space:nowrap">Pos ' + r.curPos + ' \u2192 ' + r.newPos + '</span>';
+        if (r.traffic > 0) inner += '<span style="font-size:11px;font-weight:500;color:var(--color-text-success);white-space:nowrap">' + r.traffic.toLocaleString() + ' clicks</span>';
+        if (isFree) inner += '<span style="font-size:10px;background:#E1F5EE;color:#085041;padding:1px 6px;border-radius:99px">Free</span>';
+        if (hasBlocker) inner += '<span style="font-size:10px;background:#FEF3C7;color:#92400E;padding:1px 6px;border-radius:99px" title="Blocker: ' + r.blocker + '">\u26a0 Blocker</span>';
+        inner += '</div>';
+      });
+      inner += '</div>';
+    });
+    return inner;
+  });
+
+  // Products featured
+  html += card('Products featured', Object.keys(productMap).length + ' products across ' + rows.length + ' pieces', function() {
+    var inner = '<table style="width:100%;border-collapse:collapse;font-size:12px">';
+    inner += '<tr style="background:var(--color-background-secondary)">' + th2('Product','left') + th2('Appears in','left') + th2('Count','right') + '</tr>';
+    Object.keys(productMap).sort().forEach(function(prod) {
+      var pages = productMap[prod];
+      inner += '<tr style="border-bottom:0.5px solid var(--color-border-tertiary)">';
+      inner += '<td style="padding:8px 14px;font-size:12px;font-weight:500;white-space:nowrap">' + prod + '</td>';
+      inner += '<td style="padding:8px 14px;font-size:11px;color:var(--color-text-secondary)">' + pages.join(', ') + '</td>';
+      inner += '<td style="padding:8px 14px;font-size:12px;text-align:right">' + pages.length + '</td>';
+      inner += '</tr>';
+    });
+    inner += '</table>';
+    return inner;
+  });
+
+  // Blockers
+  if (blockers.length > 0) {
+    html += card('Blockers \u2014 products still needed', blockers.length + ' item' + (blockers.length>1?'s':'') + ' need resolution before launch', function() {
+      var inner = '<table style="width:100%;border-collapse:collapse;font-size:12px">';
+      inner += '<tr style="background:var(--color-background-secondary)">' + th2('Content','left') + th2('Go-Live','left') + th2('Blocker','left') + '</tr>';
+      blockers.forEach(function(r) {
+        inner += '<tr style="border-bottom:0.5px solid var(--color-border-tertiary)">';
+        inner += '<td style="padding:8px 14px;font-size:12px">' + r.content + '</td>';
+        inner += '<td style="padding:8px 14px;font-size:12px;white-space:nowrap">' + (r.goLive||'\u2014') + '</td>';
+        inner += '<td style="padding:8px 14px;font-size:12px;color:var(--color-text-info)">' + r.blocker + '</td>';
+        inner += '</tr>';
+      });
+      inner += '</table>';
+      return inner;
+    });
   }
 
-  var html='';
-
-  // Reach cards
-  var cols=1+(hasImpressions?1:0)+(hasVideo?1:0)+(hasSocial?1:0)+1;
-  html+='<div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:14px">';
-  html+='<div style="padding:14px 16px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary)">';
-  html+='<div style="font-size:14px;font-weight:500">Estimated total reach</div>';
-  html+='<div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">Across all placements over '+duration+' month'+(duration>1?'s':'')+'</div></div>';
-  html+='<div style="padding:16px;display:grid;grid-template-columns:repeat('+cols+',1fr);gap:16px">';
-  html+=statCard('Editorial reach',totalSessions.toLocaleString(),'Monthly sessions on selected pages','');
-  if(hasImpressions)html+=statCard('Search impressions',totalImpressions.toLocaleString(),'Monthly organic impressions','');
-  if(hasVideo)html+=statCard('YouTube (est.)','~'+ytEst.toLocaleString(),'Estimated views per video','');
-  if(hasSocial)html+=statCard('Social (est.)','~'+socialEst.toLocaleString(),'Estimated impressions across posts','');
-  html+=statCard('Total estimated reach',totalReach.toLocaleString(),'Combined across all channels','var(--color-text-success)');
-  html+='</div>';
-  if(hasVideo||hasSocial)html+='<div style="padding:0 16px 14px;font-size:11px;color:var(--color-text-tertiary)">YouTube and social reach are estimates. Actual results vary.</div>';
-  html+='</div>';
-
-  // Placements table
-  html+='<div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:14px">';
-  html+='<div style="padding:14px 16px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary)">';
-  html+='<div style="font-size:14px;font-weight:500">Recommended placements</div>';
-  html+='<div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">Top pages by traffic with matched deliverables</div></div>';
-  html+='<table style="width:100%;border-collapse:collapse;font-size:12px">';
-  html+='<tr style="background:var(--color-background-secondary)">';
-  html+=th('Page / URL','left')+th('Monthly sessions','right');
-  if(hasImpressions)html+=th('Impressions','right');
-  html+=th('Recommended deliverable','left');
-  if(budget>0)html+=th('Budget allocation','right');
-  html+='</tr>';
-  placements.forEach(function(p){
-    html+='<tr style="border-bottom:0.5px solid var(--color-border-tertiary)">';
-    html+='<td style="padding:10px 14px;font-size:11px;font-family:monospace;word-break:break-all">'+p.url+'</td>';
-    html+='<td style="padding:10px 14px;font-size:12px;text-align:right">'+p.sessions.toLocaleString()+'</td>';
-    if(hasImpressions)html+='<td style="padding:10px 14px;font-size:12px;text-align:right">'+(p.impressions>0?p.impressions.toLocaleString():'—')+'</td>';
-    html+='<td style="padding:10px 14px;font-size:12px;color:var(--color-text-secondary)">'+(p.assigned.join(', ')||'—')+'</td>';
-    if(budget>0)html+='<td style="padding:10px 14px;font-size:12px;text-align:right;color:var(--color-text-success);font-weight:500">$'+Math.round(p.share*budget).toLocaleString()+'</td>';
-    html+='</tr>';
-  });
-  html+='</table></div>';
-
-  // Calendar
-  html+='<div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:14px">';
-  html+='<div style="padding:14px 16px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary)">';
-  html+='<div style="font-size:14px;font-weight:500">Content calendar</div>';
-  html+='<div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">'+months[0]+(months.length>1?' - '+months[months.length-1]:'')+' - '+duration+' month'+(duration>1?'s':'')+' plan</div></div>';
-  html+='<div style="padding:16px;overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;min-width:500px">';
-  html+='<tr style="background:var(--color-background-secondary)"><th style="padding:8px 12px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-align:left">Deliverable</th>';
-  months.forEach(function(m){html+='<th style="padding:8px 12px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-align:center">'+m+'</th>';});
-  html+='</tr>';
-  planDeliverables.forEach(function(d,di){
-    html+='<tr style="border-bottom:0.5px solid var(--color-border-tertiary)"><td style="padding:10px 12px;font-size:12px;font-weight:500">'+d.name+(d.qty>1?' x'+d.qty:'')+'</td>';
-    months.forEach(function(_,mi){
-      var cell;
-      if(d.cadence==='monthly')cell='<span style="font-size:11px;background:var(--color-background-success);color:var(--color-text-success);padding:2px 8px;border-radius:99px">Active</span>';
-      else if(mi===Math.min(di,months.length-1))cell='<span style="font-size:11px;background:#E1F5EE;color:#085041;padding:2px 8px;border-radius:99px">Launch</span>';
-      else cell='<span style="color:var(--color-text-tertiary);font-size:11px">-</span>';
-      html+='<td style="padding:10px 12px;text-align:center">'+cell+'</td>';
+  // Budget summary
+  if (budget > 0) {
+    var paidRows = rows.filter(function(r){return !/optimization/i.test(r.delivType);});
+    var perItem = paidRows.length > 0 ? Math.round(budget / paidRows.length) : 0;
+    html += card('Budget summary', '$' + budget.toLocaleString() + ' total across ' + paidRows.length + ' paid deliverable' + (paidRows.length!==1?'s':''), function() {
+      var inner = '<div style="padding:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px">';
+      inner += statCard('Total budget', '$' + budget.toLocaleString(), 'Flat-fee investment', '');
+      inner += statCard('Paid deliverables', paidRows.length, freeCount + ' optimization items are free', '');
+      inner += statCard('Avg. per deliverable', '$' + perItem.toLocaleString(), 'Excludes free optimization', '');
+      inner += '</div>';
+      return inner;
     });
-    html+='</tr>';
-  });
-  html+='</table></div></div>';
+  }
 
-  var out=document.getElementById('mp-output');
-  out.style.display='block';
-  out.innerHTML=html;
+  // Full plan table
+  html += card('Full plan', rows.length + ' rows', function() {
+    var hasPos = rows.some(function(r){return r.curPos||r.newPos;});
+    var hasProd = rows.some(function(r){return r.products;});
+    var hasBlocker = rows.some(function(r){return r.blocker;});
+    var inner = '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;min-width:600px">';
+    inner += '<tr style="background:var(--color-background-secondary)">';
+    inner += th2('Type','left') + th2('Content','left') + th2('Go-Live','left');
+    if (hasPos) inner += th2('Position','left');
+    inner += th2('Inc. Clicks','right');
+    if (hasProd) inner += th2('Products','left');
+    if (hasBlocker) inner += th2('Blocker','left');
+    inner += '<th style="padding:8px 14px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-align:center">Edit</th>';
+    inner += '</tr>';
+    rows.forEach(function(r, i) {
+      var isFree = /optimization/i.test(r.delivType);
+      var hasBlk = r.blocker && r.blocker.trim();
+      inner += '<tr id="mprow-' + i + '" style="border-bottom:0.5px solid var(--color-border-tertiary)">';
+      inner += '<td style="padding:8px 14px;font-size:12px;white-space:nowrap">' + r.delivType + (isFree ? ' <span style="font-size:10px;background:#E1F5EE;color:#085041;padding:1px 5px;border-radius:99px">Free</span>' : '') + '</td>';
+      inner += '<td style="padding:8px 14px;font-size:12px">' + r.content + '</td>';
+      inner += '<td style="padding:8px 14px;font-size:12px;white-space:nowrap">' + (r.goLive||'\u2014') + '</td>';
+      if (hasPos) inner += '<td style="padding:8px 14px;font-size:11px;color:var(--color-text-secondary);white-space:nowrap">' + (r.curPos ? r.curPos + ' \u2192 ' + r.newPos : '\u2014') + '</td>';
+      inner += '<td style="padding:8px 14px;font-size:12px;text-align:right;font-weight:500;color:var(--color-text-success)">' + (r.traffic > 0 ? r.traffic.toLocaleString() : '\u2014') + '</td>';
+      if (hasProd) inner += '<td style="padding:8px 14px;font-size:11px;color:var(--color-text-secondary);max-width:180px">' + r.products + '</td>';
+      if (hasBlocker) inner += '<td style="padding:8px 14px;font-size:11px;color:var(--color-text-info)">' + (hasBlk ? r.blocker : '') + '</td>';
+      inner += '<td style="padding:8px 14px;text-align:center"><button onclick="swapRow(' + i + ')" style="font-size:10px;padding:3px 8px">Swap</button></td>';
+      inner += '</tr>';
+      // Swap editor slot
+      inner += '<tr id="mpswap-' + i + '" style="display:none;background:var(--color-background-secondary)"><td colspan="10" style="padding:10px 14px">' + buildSwapEditor(i, r) + '</td></tr>';
+    });
+    inner += '</table></div>';
+    return inner;
+  });
+
+  html += '<div style="margin-top:10px;text-align:center"><button onclick="addRow()" style="font-size:12px;padding:6px 16px">+ Add deliverable</button></div>';
+  var out = document.getElementById('mp-output');
+  out.style.display = 'block';
+  out.innerHTML = html;
   out.scrollIntoView({behavior:'smooth'});
 }
 
-function statCard(label,val,sub,valColor){
-  return '<div>'
-    +'<div style="font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px">'+label+'</div>'
-    +'<div style="font-size:22px;font-weight:500;color:'+(valColor||'var(--color-text-primary)')+'">'+val+'</div>'
-    +'<div style="font-size:11px;color:var(--color-text-tertiary);margin-top:2px">'+sub+'</div>'
-    +'</div>';
+// ── SWAP / ADD ROW EDITOR (MIX MODE) ──
+function swapRow(i) {
+  var slot = document.getElementById('mpswap-' + i);
+  if (!slot) return;
+  slot.style.display = slot.style.display === 'none' ? 'table-row' : 'none';
 }
 
-function th(label,align){
+function buildSwapEditor(i, r) {
+  var types = ['Long-form review','YouTube video','Optimization','Featured Placement','TikTok post','Instagram post','Instagram story','Meta whitelisting','Creative licensing','Paid search co-op'];
+  var typeOpts = types.map(function(t){ return '<option' + (t===r.delivType?' selected':'') + '>' + t + '</option>'; }).join('');
+  var months = ['January','February','March','April','May','June','July','August','September','October','November','December','TBD'];
+  var monthOpts = months.map(function(m){ return '<option' + (m===r.goLive?' selected':'') + '>' + m + '</option>'; }).join('');
+  var inp = 'border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:12px;padding:5px 8px;font-family:inherit';
+  return '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end">'
+    + '<div><div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:3px">Deliverable type</div><select id="sw-type-'+i+'" style="width:100%;'+inp+'">'+typeOpts+'</select></div>'
+    + '<div><div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:3px">Content name</div><input type="text" id="sw-content-'+i+'" value="'+r.content+'" style="width:100%;'+inp+'"></div>'
+    + '<div><div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:3px">Go-live month</div><select id="sw-month-'+i+'" style="width:100%;'+inp+'">'+monthOpts+'</select></div>'
+    + '<div><div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:3px">Current position</div><input type="text" id="sw-curpos-'+i+'" value="'+r.curPos+'" style="width:100%;'+inp+'"></div>'
+    + '<div><div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:3px">New position</div><input type="text" id="sw-newpos-'+i+'" value="'+r.newPos+'" style="width:100%;'+inp+'"></div>'
+    + '<div><div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:3px">Inc. click volume</div><input type="number" id="sw-traffic-'+i+'" value="'+r.traffic+'" style="width:100%;'+inp+'"></div>'
+    + '<div style="grid-column:1/-1"><div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:3px">Products</div><input type="text" id="sw-products-'+i+'" value="'+r.products+'" style="width:100%;'+inp+'"></div>'
+    + '<div style="grid-column:1/-1"><div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:3px">Blocker</div><input type="text" id="sw-blocker-'+i+'" value="'+r.blocker+'" style="width:100%;'+inp+'"></div>'
+    + '<div style="display:flex;gap:8px;align-items:center">'
+    + '<button onclick="saveRow('+i+')" style="font-size:11px;padding:5px 12px;background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)">Save</button>'
+    + '<button onclick="swapRow('+i+')" style="font-size:11px;padding:5px 10px">Cancel</button>'
+    + '<button onclick="deleteRow('+i+')" style="font-size:11px;padding:5px 10px;color:#dc2626;border-color:#dc2626">Remove</button>'
+    + '</div></div>';
+}
+
+function saveRow(i) {
+  function gv2(id){ var el=document.getElementById(id); return el?(el.value||'').trim():''; }
+  mpFullRows[i] = {
+    delivType: gv2('sw-type-'+i),
+    content:   gv2('sw-content-'+i),
+    goLive:    gv2('sw-month-'+i),
+    curPos:    gv2('sw-curpos-'+i),
+    newPos:    gv2('sw-newpos-'+i),
+    traffic:   parseFloat(gv2('sw-traffic-'+i))||0,
+    products:  gv2('sw-products-'+i),
+    blocker:   gv2('sw-blocker-'+i)
+  };
+  renderFullPlan();
+}
+
+function deleteRow(i) {
+  mpFullRows.splice(i, 1);
+  renderFullPlan();
+}
+
+function addRow() {
+  mpFullRows.push({delivType:'Long-form review',content:'',goLive:'TBD',curPos:'',newPos:'',traffic:0,products:'',blocker:''});
+  renderFullPlan();
+  var idx = mpFullRows.length - 1;
+  swapRow(idx);
+  var el = document.getElementById('mpswap-'+idx);
+  if (el) el.scrollIntoView({behavior:'smooth'});
+}
+
+function renderMixPlan() { renderFullPlan(); }
+
+// ── BUILD MODE (from raw traffic data) ──
+function generateMediaPlan() {
+  if (!mpRows.length) { alert('Please upload or paste traffic data first.'); return; }
+  var startMonth = document.getElementById('mp-start-month') ? document.getElementById('mp-start-month').value : '';
+  var budget = parseFloat(document.getElementById('mp-budget') ? document.getElementById('mp-budget').value : 0) || 0;
+  var ctx = window._mpSource;
+  var planDeliverables = ctx && ctx.items && ctx.items.length
+    ? ctx.items.map(function(i){return{name:i.name,cadence:i.cadence||'once',qty:i.qty||1};})
+    : [{name:'Long-form review',cadence:'once',qty:1},{name:'Featured placement',cadence:'once',qty:1},{name:'YouTube video',cadence:'once',qty:1}];
+  var topPages = mpRows.slice(0,10);
+  var totalSessions = topPages.reduce(function(s,r){return s+r.sessions;},0);
+  var hasVideo = planDeliverables.some(function(d){return /youtube|video/i.test(d.name);});
+  var hasSocial = planDeliverables.some(function(d){return /tiktok|instagram|social/i.test(d.name);});
+  var ytEst = hasVideo?85000:0, socialEst = hasSocial?42000:0;
+  var totalReach = totalSessions + ytEst + socialEst;
+  var onceDelivs = planDeliverables.filter(function(d){return d.cadence==='once';});
+  var moDelivs = planDeliverables.filter(function(d){return d.cadence==='monthly';});
+  var placements = topPages.map(function(page,i){
+    var assigned = [];
+    if (i < onceDelivs.length) assigned.push(onceDelivs[i].name);
+    if (moDelivs.length) assigned.push(moDelivs[0].name);
+    return Object.assign({},page,{assigned:assigned,share:page.sessions/totalSessions});
+  });
+  var cols = 1+(hasVideo?1:0)+(hasSocial?1:0)+1;
+  var html = '';
+  html += '<div style="display:grid;grid-template-columns:repeat('+cols+',1fr);gap:12px;margin-bottom:14px">';
+  html += statCard('Editorial reach', totalSessions.toLocaleString(), 'Monthly sessions', '');
+  if (hasVideo) html += statCard('YouTube (est.)', '~'+ytEst.toLocaleString(), 'Estimated views per video', '');
+  if (hasSocial) html += statCard('Social (est.)', '~'+socialEst.toLocaleString(), 'Estimated impressions', '');
+  html += statCard('Total reach', totalReach.toLocaleString(), 'Combined channels', 'var(--color-text-success)');
+  html += '</div>';
+  html += card('Recommended placements', '', function(){
+    var inner = '<table style="width:100%;border-collapse:collapse;font-size:12px">';
+    inner += '<tr style="background:var(--color-background-secondary)">' + th2('Content / page','left') + th2('Inc. clicks','right') + th2('Recommended deliverable','left');
+    if (budget>0) inner += th2('Budget allocation','right');
+    inner += '</tr>';
+    placements.forEach(function(p){
+      inner += '<tr style="border-bottom:0.5px solid var(--color-border-tertiary)">';
+      inner += '<td style="padding:9px 14px;font-size:12px;word-break:break-word">'+p.url+'</td>';
+      inner += '<td style="padding:9px 14px;font-size:12px;text-align:right;font-weight:500;color:var(--color-text-success)">'+p.sessions.toLocaleString()+'</td>';
+      var assignedHtml = p.assigned.map(function(a){
+        var isFree = /optimization/i.test(a);
+        return a+(isFree?' <span style="font-size:10px;background:#E1F5EE;color:#085041;padding:1px 5px;border-radius:99px">Free</span>':'');
+      }).join(', ')||'\u2014';
+      inner += '<td style="padding:9px 14px;font-size:12px;color:var(--color-text-secondary)">'+assignedHtml+'</td>';
+      if (budget>0) inner += '<td style="padding:9px 14px;font-size:12px;text-align:right;font-weight:500">$'+Math.round(p.share*budget).toLocaleString()+'</td>';
+      inner += '</tr>';
+    });
+    inner += '</table>';
+    return inner;
+  });
+  var out = document.getElementById('mp-output');
+  out.style.display = 'block';
+  out.innerHTML = html + '<div style="text-align:center;margin-top:10px"><button onclick="addRow()" style="font-size:12px;padding:6px 16px">+ Add deliverable manually</button></div>';
+  out.scrollIntoView({behavior:'smooth'});
+}
+
+// ── HELPERS ──
+function card(title, sub, contentFn) {
+  return '<div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:14px">'
+    + '<div style="padding:13px 14px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);display:flex;justify-content:space-between;align-items:baseline">'
+    + '<div style="font-size:13px;font-weight:500">'+title+'</div>'
+    + (sub ? '<div style="font-size:11px;color:var(--color-text-secondary)">'+sub+'</div>' : '')
+    + '</div>'
+    + contentFn()
+    + '</div>';
+}
+
+function statCard(label, val, sub, valColor) {
+  return '<div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px">'
+    + '<div style="font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px">'+label+'</div>'
+    + '<div style="font-size:22px;font-weight:500;color:'+(valColor||'var(--color-text-primary)')+'">'+val+'</div>'
+    + '<div style="font-size:11px;color:var(--color-text-tertiary);margin-top:2px">'+sub+'</div>'
+    + '</div>';
+}
+
+function th(label, align) {
+  return '<th style="padding:8px 14px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;text-align:'+align+'">'+label+'</th>';
+}
+
+function th2(label, align) {
   return '<th style="padding:8px 14px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;text-align:'+align+'">'+label+'</th>';
 }
 
